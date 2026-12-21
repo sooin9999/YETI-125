@@ -97,23 +97,36 @@ public class PasswordUtilTest {
     public void 더미_검증도_진짜_검증만큼_시간을_쓴다() {
         String stored = PasswordUtil.encode("hunter2");
 
-        long real = fastest(() -> PasswordUtil.matches("틀린값", stored));
-        long dummy = fastest(() -> PasswordUtil.matchesDummy("틀린값"));
+        long[] nanos = fastest(() -> PasswordUtil.matches("틀린값", stored),
+                () -> PasswordUtil.matchesDummy("틀린값"));
+        long real = nanos[0];
+        long dummy = nanos[1];
 
         assertTrue(String.format("더미가 너무 빠르다 — 진짜 %.1fms / 더미 %.1fms",
                         real / 1_000_000.0, dummy / 1_000_000.0),
                 dummy * 2 >= real);
     }
 
-    /** 여러 번 실행한 최소 시간(ns) — 다른 프로세스의 방해를 덜 받는다 */
-    private static long fastest(Runnable task) {
-        long best = Long.MAX_VALUE;
-        for (int i = 0; i < 5; i++) {
-            long started = System.nanoTime();
-            task.run();
-            best = Math.min(best, System.nanoTime() - started);
+    /**
+     * 두 작업을 번갈아 여러 번 실행한 각자의 최소 시간(ns).
+     * 따로따로 재면 그 사이 CPU 부하가 한쪽에만 얹혀 차이가 부풀려진다
+     */
+    private static long[] fastest(Runnable a, Runnable b) {
+        a.run();
+        b.run();
+
+        long[] best = { Long.MAX_VALUE, Long.MAX_VALUE };
+        for (int i = 0; i < 7; i++) {
+            best[0] = Math.min(best[0], nanos(a));
+            best[1] = Math.min(best[1], nanos(b));
         }
         return best;
+    }
+
+    private static long nanos(Runnable task) {
+        long started = System.nanoTime();
+        task.run();
+        return System.nanoTime() - started;
     }
 
     /** 옛 구현의 값 — salt:hash, SHA-256 1회 */

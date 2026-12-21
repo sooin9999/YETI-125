@@ -49,8 +49,9 @@ public class AdminServiceImplTest {
     public void 없는_아이디도_있는_아이디와_비슷한_시간이_걸린다() {
         AdminService service = service("hunter2");
 
-        long existing = fastestLoginNanos(service, EXISTING_ID);
-        long missing = fastestLoginNanos(service, "존재하지않는계정");
+        long[] nanos = fastestLoginNanos(service, EXISTING_ID, service, "존재하지않는계정");
+        long existing = nanos[0];
+        long missing = nanos[1];
 
         // 고치기 전에는 수백~수천 배 차이가 났다
         assertTrue(
@@ -97,8 +98,9 @@ public class AdminServiceImplTest {
         AdminService legacy = serviceWithHash(legacyEncode("hunter2"), new ArrayList<String>());
         AdminService current = service("hunter2");
 
-        long legacyNanos = fastestLoginNanos(legacy, EXISTING_ID);
-        long currentNanos = fastestLoginNanos(current, EXISTING_ID);
+        long[] nanos = fastestLoginNanos(legacy, EXISTING_ID, current, EXISTING_ID);
+        long legacyNanos = nanos[0];
+        long currentNanos = nanos[1];
 
         assertTrue(
                 String.format("옛 해시 계정이 너무 빨리 돌아온다 — 새 형식 %.1fms / 옛 형식 %.1fms",
@@ -116,15 +118,28 @@ public class AdminServiceImplTest {
     }
 
 
-    /** 여러 번 호출해 최소 소요 시간(ns) */
-    private static long fastestLoginNanos(AdminService service, String loginId) {
-        long fastest = Long.MAX_VALUE;
-        for (int i = 0; i < 5; i++) {
-            long started = System.nanoTime();
-            service.login(loginId, WRONG_PASSWORD);
-            fastest = Math.min(fastest, System.nanoTime() - started);
+    /**
+     * 두 경우를 번갈아 여러 번 호출해 각자의 최소 소요 시간(ns).
+     * 한쪽을 다 잰 뒤 다른 쪽을 재면, 그 사이 CPU 부하(배포 중 전체 테스트 등)가 한쪽에만 얹혀
+     * 실제 차이가 없어도 몇 배로 벌어진다. 번갈아 재면 두 쪽이 같은 부하를 나눠 진다
+     */
+    private static long[] fastestLoginNanos(AdminService a, String idA, AdminService b, String idB) {
+        // JIT·클래스 로딩 몫은 빼고 잰다
+        a.login(idA, WRONG_PASSWORD);
+        b.login(idB, WRONG_PASSWORD);
+
+        long[] fastest = { Long.MAX_VALUE, Long.MAX_VALUE };
+        for (int i = 0; i < 7; i++) {
+            fastest[0] = Math.min(fastest[0], loginNanos(a, idA));
+            fastest[1] = Math.min(fastest[1], loginNanos(b, idB));
         }
         return fastest;
+    }
+
+    private static long loginNanos(AdminService service, String loginId) {
+        long started = System.nanoTime();
+        service.login(loginId, WRONG_PASSWORD);
+        return System.nanoTime() - started;
     }
 
     private static AdminService service(String password) {
