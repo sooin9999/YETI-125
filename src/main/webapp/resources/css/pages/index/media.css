@@ -49,6 +49,15 @@
     overflow: hidden;
 }
 
+/* 한 칸으로 쌓이면 레일이 세로로 여유 있다 — 두 줄에서 자르면 보통 길이의 제목도 잘린다.
+   네 줄까지 펴고, 그보다 긴 것만 자른다(버튼이 화면 아래로 밀리지 않게) */
+@media (max-width: 900px) {
+    .hero-next-title {
+        font-size: 0.95rem;
+        -webkit-line-clamp: 4;
+    }
+}
+
 .video-group {
     grid-column: 1 / -1;
     display: flex;
