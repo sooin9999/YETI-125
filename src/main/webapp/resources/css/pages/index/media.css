@@ -37,10 +37,16 @@
 .hero-next-title {
     margin-top: 0.2rem;
     font-size: 0.9rem;
+    line-height: 1.5;
     color: var(--bone-dim);
+    /* 길이를 모르는 실데이터 — 한 줄 nowrap 은 좁은 화면에서 레일 폭을 밀어낸다.
+       두 줄까지 감싸고 자른다. 전체 제목은 title 속성에 */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 .video-group {

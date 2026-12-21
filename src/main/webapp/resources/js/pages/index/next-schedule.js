@@ -51,7 +51,7 @@ function showNextSchedule(event) {
     const at = YetiUtil.parseDate(event.start);
     if (!at) return;
 
-    $('#heroNextTitle').text(event.title || '');
+    $('#heroNextTitle').text(event.title || '').attr('title', event.title || '');
     $('#heroOfflineCopy').hide();
     $('#heroNext').prop('hidden', false);
 

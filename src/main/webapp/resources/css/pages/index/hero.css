@@ -87,7 +87,9 @@ main { padding-top: var(--head-total); }
     gap: clamp(24px, 3vw, 36px);
     border-left: 1px solid var(--ink-line);
     padding-left: clamp(24px, 3vw, 44px);
+    min-width: 0;
 }
+.status-block { min-width: 0; }
 
 .status-block .status-tag {
     display: inline-flex;
