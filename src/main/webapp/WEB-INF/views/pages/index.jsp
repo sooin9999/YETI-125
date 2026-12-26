@@ -7,7 +7,7 @@
   <title>이리온 팬사이트 — 치지직 버튜버 아카이브 | YETI-125</title>
   <meta name="description" content="치지직 버추얼 스트리머(버튜버) 이리온(IRION)의 비공식 팬사이트. 실시간 방송 상태, 인기 클립과 다시보기, 방송 일정을 한곳에서 확인하세요.">
   <meta name="keywords" content="이리온, IRION, 이리온 팬사이트, 치지직 팬사이트, 버튜버 팬사이트, 스트리머 팬사이트, 치지직 버튜버, 버추얼 스트리머, 이리온 일정, 이리온 클립, 예티, YETI-125, 설녀 VTuber">
-  <meta name="author" content="sooindev">
+  <meta name="author" content="sooin9999">
   <link rel="canonical" href="https://yeti-125.com/">
 
   <%-- Open Graph (카카오톡 / 페이스북 등 공유 미리보기) --%>
@@ -77,8 +77,8 @@
       {
         "@type": "Person",
         "@id": "https://yeti-125.com/#creator",
-        "name": "sooindev",
-        "url": "https://github.com/sooindev"
+        "name": "sooin9999",
+        "url": "https://github.com/sooin9999"
       },
       {
         "@type": "WebPage",

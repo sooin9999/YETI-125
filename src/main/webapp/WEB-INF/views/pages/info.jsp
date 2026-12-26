@@ -7,7 +7,7 @@
   <title>이리온 프로필 — 치지직 설녀 버튜버 | YETI-125</title>
   <meta name="description" content="치지직 버추얼 스트리머(버튜버) 이리온(IRION)의 프로필. 설녀 캐릭터 설정, 데뷔일, 신장, MBTI, 제작 크레딧과 채널·SNS 링크를 한눈에 확인하세요.">
   <meta name="keywords" content="이리온 프로필, IRION 프로필, 설녀 버튜버, 치지직 버튜버, 버추얼 스트리머, 이리온 데뷔일, 이리온 MBTI, 버튜버 팬사이트, YETI-125">
-  <meta name="author" content="sooindev">
+  <meta name="author" content="sooin9999">
   <link rel="canonical" href="https://yeti-125.com/info">
 
   <%-- Open Graph --%>

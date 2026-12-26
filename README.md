@@ -1036,7 +1036,7 @@ done
 #### 1. 저장소 클론
 
 ```bash
-git clone https://github.com/sooindev/YETI-125.git
+git clone https://github.com/sooin9999/YETI-125.git
 cd YETI-125
 ```
 
@@ -1719,9 +1719,9 @@ chzzk, YouTube, X 등의 로고와 브랜드는 각 사의 상표입니다.
 
 <div align="center">
 
-**sooindev**
+**sooin9999**
 
-[github.com/sooindev](https://github.com/sooindev)
+[github.com/sooin9999](https://github.com/sooin9999)
 
 <br>
 <br>

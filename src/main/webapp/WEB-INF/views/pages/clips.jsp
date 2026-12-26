@@ -7,7 +7,7 @@
   <title>이리온 클립 아카이브 — 치지직 버튜버 클립 모음 | YETI-125</title>
   <meta name="description" content="치지직 버추얼 스트리머(버튜버) 이리온(IRION)의 클립 아카이브. 인기순·최신순으로 정렬하고 제목으로 검색해 원하는 장면을 찾으세요.">
   <meta name="keywords" content="이리온 클립, 이리온 하이라이트, 치지직 클립, 버튜버 클립, 이리온 명장면, 치지직 팬사이트, 버튜버 팬사이트, YETI-125">
-  <meta name="author" content="sooindev">
+  <meta name="author" content="sooin9999">
   <link rel="canonical" href="https://yeti-125.com/clips">
 
   <%-- Open Graph --%>

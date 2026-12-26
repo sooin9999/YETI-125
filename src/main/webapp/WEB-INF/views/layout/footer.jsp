@@ -16,7 +16,7 @@
       <div class="footer-divider"></div>
       <p class="footer-text">
         © 2025 Irion Fansite — 비공식 팬사이트. 모든 콘텐츠의 저작권은 원 저작자에게 있습니다.<br>
-        Developed by <a href="https://github.com/sooindev" target="_blank">sooindev</a>
+        Developed by <a href="https://github.com/sooin9999" target="_blank">sooin9999</a>
       </p>
     </div>
   </div>

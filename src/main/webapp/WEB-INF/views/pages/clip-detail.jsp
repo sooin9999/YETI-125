@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>${title} — 이리온 클립 | YETI-125</title>
   <meta name="description" content="${description}">
-  <meta name="author" content="sooindev">
+  <meta name="author" content="sooin9999">
   <meta name="robots" content="${robots}">
   <link rel="canonical" href="${pageUrl}">
 

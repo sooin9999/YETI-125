@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>데뷔 3주년 축하 방명록 — 이리온 팬사이트 | YETI-125</title>
   <meta name="description" content="치지직 버추얼 스트리머 이리온(IRION)의 데뷔 3주년을 축하하는 팬 방명록. 축하 메시지와 응원의 한마디를 남겨 주세요.">
-  <meta name="author" content="sooindev">
+  <meta name="author" content="sooin9999">
   <link rel="canonical" href="https://yeti-125.com/guestbook">
 
   <%-- Open Graph --%>

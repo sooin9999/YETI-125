@@ -7,7 +7,7 @@
   <title>이리온 방송 일정 — 치지직 버튜버 캘린더 | YETI-125</title>
   <meta name="description" content="치지직 버추얼 스트리머(버튜버) 이리온의 방송 일정을 월간 캘린더로 확인하세요. 저스트 채팅, 종합게임, 노래방송, 합방 일정을 유형별로 정리한 팬사이트입니다.">
   <meta name="keywords" content="이리온 일정, 이리온 방송일정, 치지직 방송 일정, 버튜버 일정, 치지직 팬사이트, 버튜버 팬사이트, 스트리머 팬사이트, YETI-125">
-  <meta name="author" content="sooindev">
+  <meta name="author" content="sooin9999">
   <link rel="canonical" href="https://yeti-125.com/schedule">
 
   <%-- Open Graph --%>
