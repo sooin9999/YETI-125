@@ -219,9 +219,11 @@ check_sitemap() {
   body=$(curl -s --max-time 10 "http://localhost:8080/sitemap.xml" 2>/dev/null || true)
 
   local urlset clips_page clips_entry
-  printf '%s' "$body" | grep -q "</urlset>" && urlset=yes || urlset=no
-  printf '%s' "$body" | grep -q "<loc>https://yeti-125.com/clips</loc>" && clips_page=yes || clips_page=no
-  clips_entry=$(printf '%s' "$body" | grep -c "<loc>https://yeti-125.com/clips/" || true)
+  # printf | grep -q 로 잇지 않는다. grep -q 는 찾자마자 끝나고, 본문이 커서(320KB) 아직 쓰던
+  # printf 가 SIGPIPE 로 죽는다 — pipefail 이 그것을 실패로 쳐 있는 주소를 없다고 했다(2026-12-30)
+  grep -q "</urlset>" <<<"$body" && urlset=yes || urlset=no
+  grep -q "<loc>https://yeti-125.com/clips</loc>" <<<"$body" && clips_page=yes || clips_page=no
+  clips_entry=$(grep -c "<loc>https://yeti-125.com/clips/" <<<"$body" || true)
 
   if [ "$urlset" = yes ] && [ "$clips_page" = yes ] && [ "$clips_entry" -gt 0 ]; then
     echo "   사이트맵 정상 — 클립 주소 ${clips_entry}개" >&2
