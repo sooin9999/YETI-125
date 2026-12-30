@@ -23,6 +23,7 @@ function initCalendar() {
             month: '월간',
             list: '목록'
         },
+        eventTimeFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
         height: 'auto',
         dayMaxEvents: 3,
         moreLinkText: '개 더보기',
@@ -36,19 +37,8 @@ function initCalendar() {
             showScheduleDetail(info.event);
         },
         eventDidMount: function(info) {
+            // 유형 색은 FullCalendar 가 일정의 color 로 그리는 점이 맡는다
             $(info.el).attr('title', info.event.title);
-
-            const type = info.event.extendedProps.type;
-            const colors = {
-                'JUSTCHAT': '#7fb58a',
-                'GAME': '#8c8fd6',
-                'KARAOKE': '#d6c07f',
-                'COLLAB': '#d68fb0'
-            };
-
-            const upperType = type ? type.toUpperCase() : '';
-            const color = colors[upperType] || '#8c8fd6';
-            info.el.style.borderLeftColor = color;
         }
     });
 
@@ -166,7 +156,8 @@ function renderUpcomingEvents(events) {
     $.each(events, function(index, event) {
         const startDate = YetiUtil.parseDate(event.start);
         if (!startDate) return;
-        const month = getMonthName(startDate.getMonth());
+        const month = (startDate.getMonth() + 1) + '월';
+        const weekday = '일월화수목금토'.charAt(startDate.getDay()) + '요일';
         const day = startDate.getDate();
         const time = event.allDay ? '종일' : formatTime(startDate);
         const typeClass = getTypeClass(event.type);
@@ -179,9 +170,9 @@ function renderUpcomingEvents(events) {
                     <span class="upcoming-day">${day}</span>
                 </div>
                 <div class="upcoming-info">
-                    <span class="upcoming-type ${typeClass}">${typeName}</span>
                     <h3 class="upcoming-item-title">${YetiUtil.escapeHtml(event.title)}</h3>
-                    <span class="upcoming-time">🕐 ${time}</span>
+                    <span class="upcoming-time">${weekday} ${time}</span>
+                    <span class="upcoming-type ${typeClass}">${typeName}</span>
                 </div>
             </div>
         `;
@@ -276,11 +267,6 @@ function getScheduleTypeName(type) {
     }
 }
 
-function getMonthName(month) {
-    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-    return months[month];
-}
-
 function formatDateToISO(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -289,11 +275,7 @@ function formatDateToISO(date) {
 }
 
 function formatTime(date) {
-    const hours = date.getHours();
-    const minutes = String(date.getMinutes()).padStart(2, '0');
-    const ampm = hours >= 12 ? '오후' : '오전';
-    const displayHours = hours % 12 || 12;
-    return `${ampm} ${displayHours}:${minutes}`;
+    return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
 }
 
 function formatDateTime(value) {
@@ -338,14 +320,12 @@ function showScheduleDetailFrom(data) {
             <h3 class="detail-title">${YetiUtil.escapeHtml(data.title)}</h3>
         </div>
         <div class="detail-row">
-            <span class="detail-icon">📅</span>
             <div class="detail-content">
                 <div class="detail-label">일시</div>
                 <div class="detail-value">${YetiUtil.escapeHtml(dateText)}</div>
             </div>
         </div>
         <div class="detail-row">
-            <span class="detail-icon">🏷️</span>
             <div class="detail-content">
                 <div class="detail-label">유형</div>
                 <div class="detail-value">${YetiUtil.escapeHtml(typeName)}</div>
@@ -353,7 +333,6 @@ function showScheduleDetailFrom(data) {
         </div>
         ${description ? `
         <div class="detail-row">
-            <span class="detail-icon">📝</span>
             <div class="detail-content">
                 <div class="detail-label">설명</div>
                 <div class="detail-value">${YetiUtil.escapeHtml(description)}</div>

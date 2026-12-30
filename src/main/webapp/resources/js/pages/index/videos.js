@@ -191,32 +191,26 @@ function renderVideos(videos, append) {
 
         const videoHtml =
             '<a href="' + YetiUtil.attrUrl(video.videoUrl) + '" target="_blank" rel="noopener"' +
-            ' class="video-card scroll-animate scale-in"' +
+            ' class="video-card"' +
             ' data-video-title="' + YetiUtil.escapeHtml(video.videoTitle) + '">' +
             '<div class="video-thumbnail">' +
             thumbnailOrFallback(video.thumbnailUrl, video.videoTitle, video.adult) +
             '<span class="video-duration">' + duration + '</span>' +
             '<div class="video-play-overlay">' +
-            '<div class="video-play-icon">▶</div>' +
+            '<div class="video-play-icon"></div>' +
             '</div>' +
             '</div>' +
             '<div class="video-info">' +
             '<h3 class="video-title">' + YetiUtil.escapeHtml(video.videoTitle) + '</h3>' +
             '<div class="video-meta">' +
-            '<span class="video-meta-item">👁 ' + viewCount + '</span>' +
-            '<span class="video-meta-item">📅 ' + date + '</span>' +
+            '<span class="video-meta-item">조회 ' + viewCount + '</span>' +
+            '<span class="video-meta-item">' + date + '</span>' +
             '</div>' +
             '</div>' +
             '</a>';
 
         $container.append(videoHtml);
     });
-
-    setTimeout(function() {
-        if (typeof window.observeNewElements === 'function') {
-            window.observeNewElements();
-        }
-    }, 50);
 }
 
 function formatVideoDuration(seconds) {

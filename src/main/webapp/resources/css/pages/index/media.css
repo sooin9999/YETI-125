@@ -1,86 +1,56 @@
-/* 홈 — 미디어 영역의 홈 전용 부분. 카드 모양은 components/media-card.css */
+/* 홈 — 인기 클립과 다시보기의 배치. 카드 한 장의 모양은 components/media-card.css */
 
-/* Section heading flip variant */
-.sec-head--flip {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    direction: rtl;
+/* 가장 많이 본 한 편을 크게. 나머지가 그 오른쪽과 아래를 채운다 */
+#clipsContainer .clip-card:first-child {
+    grid-area: span 2 / span 2;
+    display: flex;
+    flex-direction: column;
 }
-.sec-head--flip > * { direction: ltr; }
-.sec-head--flip .sec-head__aside { text-align: left; justify-self: start; }
-
-/* 다음 방송 — 오프라인일 때 상태 문구 아래 */
-.hero-next {
-    margin-top: 1.1rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--ink-line);
-}
-
-.hero-next[hidden] { display: none; }
-
-.hero-next-label {
-    font-family: var(--f-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--bone-faint);
+#clipsContainer .clip-card:first-child .clip-thumbnail { flex: 1 0 auto; }
+#clipsContainer .clip-card:first-child .clip-thumbnail img { position: absolute; inset: 0; }
+#clipsContainer .clip-card:first-child .clip-title {
+    margin-top: 18px;
+    font-family: var(--f-display);
+    font-size: clamp(1.5rem, 2.35vw, 2.125rem);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
 }
 
-.hero-next-countdown {
-    margin-top: 0.35rem;
-    font-family: var(--f-mono);
-    font-size: clamp(1.25rem, 2.2vw, 1.7rem);
-    font-weight: 600;
-    color: var(--frost);
-    font-variant-numeric: tabular-nums;
-}
-
-.hero-next-title {
-    margin-top: 0.2rem;
-    font-size: 0.9rem;
-    line-height: 1.5;
-    color: var(--bone-dim);
-    /* 길이를 모르는 실데이터 — 한 줄 nowrap 은 좁은 화면에서 레일 폭을 밀어낸다.
-       두 줄까지 감싸고 자른다. 전체 제목은 title 속성에 */
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-/* 한 칸으로 쌓이면 레일이 세로로 여유 있다 — 두 줄에서 자르면 보통 길이의 제목도 잘린다.
-   네 줄까지 펴고, 그보다 긴 것만 자른다(버튼이 화면 아래로 밀리지 않게) */
-@media (max-width: 900px) {
-    .hero-next-title {
-        font-size: 0.95rem;
-        -webkit-line-clamp: 4;
-    }
-}
-
+/* 다시보기 — 달마다 묶은 두 열 목록 */
+#videosContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
 .video-group {
     grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin-top: 0.6rem;
-    font-family: var(--f-mono);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: var(--bone-dim);
+    padding: 0 0 14px;
+    font-family: var(--f-display);
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
 }
-
-/* 첫 머리말은 위 여백 없음 */
-.video-group:first-child { margin-top: 0; }
-
-.video-group::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--ink-line);
+.video-card + .video-group { padding-top: 40px; }
+.video-card {
+    display: grid;
+    grid-template-columns: clamp(148px, 17vw, 232px) minmax(0, 1fr);
+    gap: 0 clamp(14px, 1.6vw, 22px);
+    align-items: start;
+    padding: 18px 0;
+    border-top: 1px solid var(--ink-line);
 }
+.video-title { margin-top: 0; -webkit-line-clamp: 3; }
 
-/* 히어로는 카드보다 넓어 같은 크기면 점처럼 보인다. 대체 자리는 components/media-card.css */
-.live-thumb .thumb-fallback-badge { width: 68px; height: 68px; font-size: 1.4rem; }
-.live-thumb .thumb-fallback-note { font-size: 0.82rem; }
+@media (max-width: 720px) {
+    #clipsContainer { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    #clipsContainer .clip-card:first-child { grid-area: auto; padding-bottom: 20px; }
+    #clipsContainer .clip-card:not(:first-child) {
+        display: grid;
+        grid-template-columns: 42% minmax(0, 1fr);
+        gap: 14px;
+        padding: 14px 0;
+        border-top: 1px solid var(--ink-line);
+    }
+    #clipsContainer .clip-card:not(:first-child) .clip-title { margin-top: 0; }
+
+    #videosContainer { grid-template-columns: minmax(0, 1fr); }
+    .video-card { grid-template-columns: 42% minmax(0, 1fr); padding: 14px 0; }
+    .clip-play-icon, .video-play-icon { width: 44px; height: 44px; }
+}

@@ -1,55 +1,33 @@
 /*
-  미디어 카드 — 클립과 다시보기가 함께 쓰는 카드 한 장.
-  홈과 클립 아카이브 공용. 홈 전용(다시보기 월 머리말, 라이브 히어로 대체 자리 크기)은
-  pages/index/media.css 에 남겼다.
+  미디어 카드 — 클립과 다시보기가 함께 쓰는 한 장. 홈과 클립 아카이브 공용.
+  상자를 두르지 않는다 — 사진과 제목이면 충분하다. 홈에서의 배치는 pages/index/media.css
 */
 
 .card-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(16px, 1.6vw, 24px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 44px) var(--gap);
 }
 
 .clip-card,
-.video-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--ink-raise);
-    border: 1px solid var(--ink-line);
-    box-shadow: 0 4px 14px -8px rgba(var(--shadow-rgb), 0.18);
-    transition: transform var(--t-fast),
-                box-shadow var(--t-fast),
-                border-color var(--t-fast);
-    position: relative;
-}
-.clip-card:hover,
-.video-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--frost);
-    box-shadow: 0 18px 36px -14px rgba(78, 168, 216, 0.4);
-}
+.video-card { display: block; min-width: 0; }
 
 .clip-thumbnail,
 .video-thumbnail {
     position: relative;
     aspect-ratio: 16 / 9;
     overflow: hidden;
+    border-radius: var(--r);
     background: var(--frost-soft);
 }
 .clip-thumbnail img,
 .video-thumbnail img {
     width: 100%; height: 100%;
     object-fit: cover;
-    transition: transform var(--t-slow);
-}
-.clip-card:hover .clip-thumbnail img,
-.video-card:hover .video-thumbnail img {
-    transform: scale(1.05);
+    transition: transform 0.4s var(--ease);
 }
 
-/* 썸네일 대체 자리 — 19금은 치지직이 이미지 주소를 주지 않는다.
-   빈 src 의 깨진 아이콘 대신 이 자리를 채운다. 카드와 히어로가 모두
-   position: relative 라 inset 으로 덮인다 */
+/* 썸네일 대체 자리 — 19금은 치지직이 이미지 주소를 주지 않는다 */
 .thumb-fallback {
     position: absolute;
     inset: 0;
@@ -57,44 +35,30 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 6px;
+    color: var(--bone-dim);
     background: var(--frost-soft);
-    /* 비어 있는 게 아니라 가려 둔 자리라는 표시 */
-    background-image: repeating-linear-gradient(-45deg,
-        rgba(var(--shadow-rgb), 0.05) 0 8px,
-        transparent 8px 16px);
 }
 .thumb-fallback-badge {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px; height: 46px;
-    border: 2px solid var(--bone-faint);
-    border-radius: 50%;
-    font-family: var(--f-mono);
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--bone-dim);
+    font-family: var(--f-display);
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1;
 }
-.thumb-fallback-note {
-    font-family: var(--f-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--bone-faint);
-}
+.thumb-fallback-note { font-size: 0.9375rem; }
 
 .clip-duration,
 .video-duration {
     position: absolute;
-    top: 10px; right: 10px;
-    font-family: var(--f-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.06em;
-    color: var(--bone);
-    background: var(--surface-blur-2);
-    border: 1px solid var(--ink-line-2);
-    padding: 4px 8px;
+    right: 8px; bottom: 8px;
+    padding: 2px 7px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #fff;
+    background: #262e4c;
+    border-radius: 2px;
+    font-variant-numeric: tabular-nums;
 }
 
 .clip-play-overlay,
@@ -104,89 +68,66 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--scrim-soft);
     opacity: 0;
     transition: opacity var(--t-fast);
 }
-.clip-card:hover .clip-play-overlay,
-.video-card:hover .video-play-overlay { opacity: 1; }
-
 .clip-play-icon,
 .video-play-icon {
     width: 56px; height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.9rem;
-    color: #fff;
-    background: var(--frost);
     border-radius: 50%;
+    background: #fff;
+    display: grid;
+    place-items: center;
+}
+.clip-play-icon::before,
+.video-play-icon::before {
+    content: "";
+    width: 16px; height: 18px;
+    margin-left: 4px;
+    background: #3d4870;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.clip-info,
-.video-info {
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    flex: 1;
-    border-top: 1px solid var(--ink-line);
-}
 .clip-title,
 .video-title {
-    font-family: var(--f-kr);
-    font-size: 1rem;
+    margin-top: 12px;
+    font-size: 1.0625rem;
     font-weight: 600;
-    line-height: 1.5;
-    color: var(--bone);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    min-height: 3em;
 }
 .clip-meta,
 .video-meta {
     display: flex;
-    gap: 16px;
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--ink-line);
-}
-.clip-meta-item,
-.video-meta-item {
-    font-family: var(--f-mono);
-    font-size: 0.72rem;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    margin-top: 4px;
+    font-size: 0.9375rem;
     color: var(--bone-dim);
+    font-variant-numeric: tabular-nums;
 }
 
-/* feed states */
-.feed-state {
-    font-family: var(--f-mono);
-    font-size: 0.84rem;
-    color: var(--bone-dim);
-    text-align: center;
-    padding: 64px 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-}
-.feed-state-mark {
-    color: var(--frost);
-    font-size: 1.1rem;
-}
-.feed-more {
-    display: flex;
-    justify-content: center;
-    margin-top: 32px;
+@media (hover: hover) {
+    .clip-card:hover .clip-thumbnail img,
+    .video-card:hover .video-thumbnail img { transform: scale(1.03); }
+    .clip-card:hover .clip-play-overlay,
+    .video-card:hover .video-play-overlay { opacity: 1; }
+    .clip-card:hover .clip-title,
+    .video-card:hover .video-title {
+        text-decoration: underline;
+        text-decoration-color: var(--gold);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+    }
 }
 
-/* 좁은 화면 — 3열 → 2열 → 1열. 카드가 여기 있으므로 반응형도 여기 */
-@media (max-width: 900px) {
-    .card-grid { grid-template-columns: repeat(2, 1fr); }
-}
+.feed-state { padding: 56px 0; color: var(--bone-dim); }
+.feed-more { display: flex; margin-top: clamp(28px, 3.4vw, 48px); }
 
-@media (max-width: 560px) {
-    .card-grid { grid-template-columns: 1fr; }
+@media (max-width: 720px) {
+    .feed-more .btn { width: 100%; }
 }

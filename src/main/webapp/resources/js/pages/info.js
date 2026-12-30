@@ -39,7 +39,7 @@ function calculateDday() {
     const birthdayDiff = Math.floor((birthday - today) / (1000 * 60 * 60 * 24));
 
     if (birthdayDiff === 0) {
-        $('#birthdayDday').text('🎉 TODAY!');
+        $('#birthdayDday').text('오늘');
     } else {
         $('#birthdayDday').text('D-' + YetiUtil.numberFormat(birthdayDiff));
     }

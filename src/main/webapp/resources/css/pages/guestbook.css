@@ -1,12 +1,10 @@
 /* 3주년 기념 방명록 — 히어로, 작성 패널, 축하 카드 */
 
-/* 각진 판 · 1px 헤어라인 · mono 라벨은 사이트 공통 — 클립 카드·링크 행에 맞춘다 */
+/* 색 · 글꼴 · 버튼은 common.css 의 토큰을 그대로 쓴다 */
 
 .gb-page {
-    /* 카드 안쪽 여백만 토큰. 곡률 토큰은 없다 — 전부 각진다 */
+    /* 카드 안쪽 여백만 토큰. 곡률은 공통 --r */
     --gb-pad: clamp(20px, 2.2vw, 26px);
-    --gb-shadow-rest:  0 4px 14px -8px rgba(var(--shadow-rgb), 0.18);
-    --gb-shadow-hover: 0 18px 36px -14px var(--frost-glow);
 }
 
 /* ---- 히어로 --------------------------------------------------- */
@@ -19,18 +17,6 @@
     border-bottom: 1px solid var(--ink-line);
 }
 
-/* 배경 물듦. body::before 와 같은 방식이라 페이지에 이어진 것처럼 보인다 */
-.gb-hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(64% 88% at 8% 0%, var(--frost-soft) 0%, transparent 58%),
-        radial-gradient(56% 82% at 96% 8%, var(--rose-soft) 0%, transparent 60%);
-    opacity: 0.75;
-}
 
 .gb-hero-inner {
     display: grid;
@@ -40,7 +26,7 @@
 }
 
 .gb-hero-title {
-    font-family: var(--f-kr);
+    font-family: var(--f-display);
     font-size: clamp(1.85rem, 1.15rem + 3.1vw, 3rem);
     font-weight: 700;
     line-height: 1.28;
@@ -58,7 +44,7 @@
 .gb-hero-copy {
     margin-top: 18px;
     max-width: 34rem;
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
     line-height: 1.85;
     letter-spacing: -0.01em;
     color: var(--bone-dim);
@@ -76,9 +62,7 @@
 }
 .gb-hero-meta-label {
     font-family: var(--f-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
+    font-size: 0.9375rem;
     color: var(--bone-faint);
 }
 .gb-hero-meta-value {
@@ -99,7 +83,6 @@
     padding: clamp(24px, 4vw, 38px);
     background: var(--ink-raise);
     border: 1px solid var(--ink-line-2);
-    box-shadow: var(--gb-shadow-rest);
 }
 
 .gb-form-head {
@@ -116,7 +99,7 @@
 }
 .gb-form-sub {
     margin-top: 7px;
-    font-size: 0.84rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
     color: var(--bone-faint);
     word-break: keep-all;
@@ -133,16 +116,14 @@
 }
 .gb-field label {
     font-family: var(--f-mono);
-    font-size: 0.68rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
     color: var(--bone-dim);
 }
 .gb-required { color: var(--rose); margin-left: 3px; }
 .gb-optional {
     font-family: var(--f-kr);
-    font-size: 0.72rem;
+    font-size: 0.9375rem;
     letter-spacing: 0;
     text-transform: none;
     color: var(--bone-faint);
@@ -175,7 +156,7 @@
 
 .gb-counter {
     font-family: var(--f-mono);
-    font-size: 0.68rem;
+    font-size: 0.9375rem;
     color: var(--bone-faint);
     font-variant-numeric: tabular-nums;
     transition: color var(--t-fast);
@@ -202,7 +183,6 @@
     align-items: start;
 }
 
-/* 클립 카드와 같은 재질·호버 — 두 목록이 한 사이트로 읽힌다 */
 .gb-card {
     position: relative;
     display: flex;
@@ -210,15 +190,6 @@
     padding: var(--gb-pad);
     background: var(--ink-raise);
     border: 1px solid var(--ink-line);
-    box-shadow: var(--gb-shadow-rest);
-    transition: transform var(--t-fast),
-                box-shadow var(--t-fast),
-                border-color var(--t-fast);
-}
-.gb-card:hover {
-    transform: translateY(-6px);
-    border-color: var(--frost);
-    box-shadow: var(--gb-shadow-hover);
 }
 
 /* 머리줄 — 왼쪽 아카이브 번호, 오른쪽 날짜. 둘 다 mono 라 자릿수가 고정 */
@@ -233,8 +204,7 @@
 }
 .gb-card-idx {
     font-family: var(--f-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+    font-size: 0.9375rem;
     color: var(--bone-faint);
     font-variant-numeric: tabular-nums;
     transition: color var(--t-fast);
@@ -242,7 +212,7 @@
 .gb-card:hover .gb-card-idx { color: var(--frost); }
 .gb-card-date {
     font-family: var(--f-mono);
-    font-size: 0.68rem;
+    font-size: 0.9375rem;
     letter-spacing: 0.04em;
     color: var(--bone-faint);
     font-variant-numeric: tabular-nums;
@@ -250,7 +220,7 @@
 }
 
 .gb-card-content {
-    font-size: 0.9rem;
+    font-size: 0.9375rem;
     line-height: 1.85;
     letter-spacing: -0.005em;
     color: var(--bone-dim);
@@ -273,15 +243,13 @@
 
 .gb-card-cheer-label {
     font-family: var(--f-mono);
-    font-size: 0.62rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
     color: var(--rose);
     white-space: nowrap;
 }
 .gb-card-cheer-text {
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
     line-height: 1.7;
     letter-spacing: -0.005em;
     color: var(--bone-dim);
@@ -295,7 +263,7 @@
     padding-top: 20px;
     text-align: right;
     font-family: var(--f-kr);
-    font-size: 0.96rem;
+    font-size: 0.9375rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--bone);
@@ -303,13 +271,6 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-}
-/* 줄표는 장식이라 마크업이 아니라 여기서 — 닉네임 글자에 섞이지 않는다 */
-.gb-card-sign::before {
-    content: "—";
-    margin-right: 0.5em;
-    color: var(--bone-faint);
-    font-weight: 400;
 }
 
 /* 관리자일 때만 — body[data-admin="Y"] 아래 */
@@ -335,7 +296,7 @@
 body[data-admin="Y"] .gb-card-delete { display: flex; }
 body[data-admin="Y"] .gb-card:hover .gb-card-delete,
 body[data-admin="Y"] .gb-card-delete:focus-visible { opacity: 1; }
-.gb-card-delete:hover { background: var(--t-collab); color: #fff; }
+.gb-card-delete:hover { background: var(--navy); color: #fff; }
 /* 삭제 버튼이 날짜를 덮지 않게 */
 body[data-admin="Y"] .gb-card-top { padding-right: 30px; }
 
@@ -382,7 +343,7 @@ body[data-admin="Y"] .gb-card-top { padding-right: 30px; }
     text-align: center;
     padding: 64px 20px;
     font-family: var(--f-mono);
-    font-size: 0.82rem;
+    font-size: 0.9375rem;
     line-height: 2;
     letter-spacing: 0.02em;
     color: var(--bone-faint);
@@ -401,12 +362,6 @@ body[data-admin="Y"] .gb-card-top { padding-right: 30px; }
 }
 .gb-more .btn { cursor: pointer; }
 .gb-more .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-/* ---- 등장 순서 — scroll-animations.js 가 .is-visible 을 붙인다 --- */
-
-.gb-grid > .scroll-animate:nth-child(3n+1).is-visible { transition-delay: 0s; }
-.gb-grid > .scroll-animate:nth-child(3n+2).is-visible { transition-delay: 0.06s; }
-.gb-grid > .scroll-animate:nth-child(3n+3).is-visible { transition-delay: 0.12s; }
 
 /* ---- 키보드 초점 ---------------------------------------------- */
 
@@ -436,6 +391,6 @@ body[data-admin="Y"] .gb-card-top { padding-right: 30px; }
 /* ---- 움직임 줄이기 -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-    .gb-card:hover { transform: none; }
-    .gb-skeleton-line { animation: none; }
-}
+
+.gb-form, .gb-card, .gb-skeleton, .gb-field input, .gb-field textarea { border-radius: var(--r); }
+.gb-list-section { padding-bottom: clamp(72px, 8.8vw, 128px); }

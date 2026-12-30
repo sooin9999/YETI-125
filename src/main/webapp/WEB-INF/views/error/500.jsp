@@ -43,17 +43,12 @@
 <jsp:include page="/WEB-INF/views/layout/head-assets.jsp"/>
   <link rel="stylesheet" href="/resources/css/base/common.css">
   <link rel="stylesheet" href="/resources/css/pages/error.css">
-  <%-- 리퀴드 글래스 재질 — 페이지 CSS 뒤에 와야 덮는다 --%>
-  <link rel="stylesheet" href="/resources/css/base/liquid-glass.css">
-  <script type="module" src="/resources/js/core/glass.js"></script>
 </head>
 <body>
 
 <main class="error-stage">
   <div class="shell error-shell">
-    <span class="kicker">Error / 500</span>
-
-    <h1 class="error-code display error-code--warn">500</h1>
+    <h1 class="error-code display">500</h1>
     <p class="error-title">일시적인 오류가 발생했습니다</p>
 
     <p class="error-desc">
@@ -62,11 +57,11 @@
     </p>
 
     <div class="error-actions">
-      <a href="/" class="btn btn-primary">홈으로 <span class="btn-arrow">→</span></a>
+      <a href="/" class="btn btn-primary">홈으로</a>
       <a href="<%= retryUrl %>" class="btn">다시 시도</a>
     </div>
 
-    <p class="error-meta idx">발생 시각 · <%= occurredAt %></p>
+    <p class="error-meta idx">발생 시각 <%= occurredAt %></p>
   </div>
 </main>
 

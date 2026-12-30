@@ -93,9 +93,6 @@
   <link rel="stylesheet" href="/resources/css/base/common.css">
   <link rel="stylesheet" href="/resources/css/components/media-card.css">
   <link rel="stylesheet" href="/resources/css/pages/clips.css">
-  <%-- 리퀴드 글래스 재질 — 페이지 CSS 뒤에 와야 덮는다 --%>
-  <link rel="stylesheet" href="/resources/css/base/liquid-glass.css">
-  <script type="module" src="/resources/js/core/glass.js"></script>
 </head>
 <body>
 
@@ -130,7 +127,6 @@
         </div>
 
         <div class="clip-detail-body">
-          <span class="kicker">Clip</span>
           <h1 class="clip-detail-title display">${title}</h1>
 
           <dl class="clip-detail-meta">
@@ -149,7 +145,7 @@
           </dl>
 
           <a class="btn btn-primary clip-detail-go" href="${clipUrl}" target="_blank" rel="noopener">
-            치지직에서 보기 <span class="btn-arrow">↗</span>
+            치지직에서 보기
           </a>
 
           <p class="clip-detail-note">
@@ -160,7 +156,7 @@
       </div>
 
       <div class="clip-detail-back">
-        <a href="/clips" class="btn">← 클립 아카이브로</a>
+        <a href="/clips" class="btn">클립 아카이브로</a>
       </div>
 
     </div>

@@ -93,12 +93,6 @@
   </script>
   <link rel="stylesheet" href="/resources/css/base/common.css">
   <link rel="stylesheet" href="/resources/css/pages/info.css">
-  <%-- scroll-animations.js 와 짝. 없으면 .scroll-animate 가 정의되지 않아
-       요소가 처음부터 보인다(index.jsp 와 같은 순서) --%>
-  <link rel="stylesheet" href="/resources/css/base/scroll-animations.css">
-  <%-- 리퀴드 글래스 재질 — 페이지 CSS 뒤에 와야 덮는다 --%>
-  <link rel="stylesheet" href="/resources/css/base/liquid-glass.css">
-  <script type="module" src="/resources/js/core/glass.js"></script>
 </head>
 <body>
 
@@ -121,32 +115,33 @@
         </div>
 
         <div class="profile-id">
-          <span class="kicker">Profile / 설녀 VTuber</span>
           <h1 class="profile-name display">이리온<span class="profile-name-en">IRION</span></h1>
           <p class="profile-tagline">설녀 VTuber · 치지직 스트리머</p>
 
           <ul class="profile-vitals">
-            <li><span class="vital-k">Birthday</span><span class="vital-v">04 / 10</span></li>
-            <li><span class="vital-k">Height</span><span class="vital-v">165 cm</span></li>
+            <li><span class="vital-k">생일</span><span class="vital-v">4월 10일</span></li>
+            <li><span class="vital-k">신장</span><span class="vital-v">165 cm</span></li>
             <li><span class="vital-k">MBTI</span><span class="vital-v">INFJ</span></li>
-            <li><span class="vital-k">Mark</span><span class="vital-v">❄ / 🌸</span></li>
+            <li><span class="vital-k">오시마크</span><span class="vital-v">❄️ 🌸</span></li>
           </ul>
         </div>
 
       </div>
+    </div>
 
-      <%-- D-Day counters --%>
-      <div class="dday-row">
+    <%-- D-Day --%>
+    <div class="dday-band trim">
+      <div class="shell dday-row">
         <div class="dday-cell">
-          <span class="dday-label idx">데뷔 — Debut</span>
+          <span class="dday-label idx">데뷔한 지</span>
           <span class="dday-count display" id="debutDday">D+000</span>
         </div>
         <div class="dday-cell">
-          <span class="dday-label idx">생일 — Birthday</span>
+          <span class="dday-label idx">다음 생일까지</span>
           <span class="dday-count display" id="birthdayDday">D-000</span>
         </div>
         <div class="dday-cell dday-cell--social">
-          <span class="dday-label idx">Channels</span>
+          <span class="dday-label idx">채널</span>
           <div class="quick-social">
             <a href="https://chzzk.naver.com/live/63368ec9081dc85e61d0e4310b7e1602" target="_blank" class="quick-social-btn" title="치지직">
               <img src="/resources/images/social/chzzk.png" alt="치지직" width="22" height="22">
@@ -169,9 +164,9 @@
   <%-- ===== Detail spec sheet ===== --%>
   <section class="section spec-section">
     <div class="shell">
-      <div class="sec-head scroll-animate fade-in">
-        <h2 class="sec-head__title">프로필<br><em>명세</em></h2>
-        <p class="sec-head__aside aside--nowrap">
+      <div class="sec-head">
+        <h2 class="sec-head__title">프로필 명세</h2>
+        <p class="sec-head__aside">
           버추얼 설정과 제작 크레딧. 이리온이라는 설녀에 대한 기록.
         </p>
       </div>
@@ -180,7 +175,6 @@
 
         <article class="spec-card">
           <header class="spec-card-head">
-            <span class="spec-card-idx">01</span>
             <h3>기본 정보</h3>
           </header>
           <dl class="spec-rows">
@@ -193,7 +187,6 @@
 
         <article class="spec-card">
           <header class="spec-card-head">
-            <span class="spec-card-idx">02</span>
             <h3>상세 정보</h3>
           </header>
           <dl class="spec-rows">
@@ -207,7 +200,6 @@
 
         <article class="spec-card">
           <header class="spec-card-head">
-            <span class="spec-card-idx">03</span>
             <h3>크레딧</h3>
           </header>
           <dl class="spec-rows">
@@ -216,16 +208,15 @@
           </dl>
         </article>
 
-        <article class="spec-card spec-card--accent">
+        <article class="spec-card">
           <header class="spec-card-head">
-            <span class="spec-card-idx">04</span>
             <h3>팬 정보</h3>
           </header>
           <dl class="spec-rows">
             <div class="spec-row"><dt>팬네임</dt><dd class="spec-hl">예티</dd></div>
             <div class="spec-row">
               <dt>팬카페</dt>
-              <dd><a href="https://cafe.naver.com/dlfldhs0809" target="_blank" class="spec-link">이리온 공식 팬카페 ↗</a></dd>
+              <dd><a href="https://cafe.naver.com/dlfldhs0809" target="_blank" class="spec-link">이리온 공식 팬카페</a></dd>
             </div>
           </dl>
         </article>
@@ -234,74 +225,47 @@
     </div>
   </section>
 
-  <%-- ===== Channels ===== --%>
-  <section class="section channel-section">
-    <div class="shell">
-      <div class="sec-head sec-head--flip scroll-animate fade-in">
-        <h2 class="sec-head__title">채널 <em>&amp;</em><br>SNS</h2>
-        <p class="sec-head__aside">방송과 소통이 이루어지는 모든 채널.</p>
-      </div>
-
-      <ul class="channel-list stagger-container">
-        <li>
-          <a href="https://chzzk.naver.com/live/63368ec9081dc85e61d0e4310b7e1602" target="_blank" class="channel-row">
-            <span class="channel-idx">01</span>
-            <img src="https://ssl.pstatic.net/static/nng/glive/icon/favicon.png" alt="치지직" class="channel-ico" width="28" height="28">
-            <span class="channel-name">치지직</span>
-            <span class="channel-desc">메인 방송 플랫폼</span>
-            <span class="channel-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.youtube.com/@2leon0809" target="_blank" class="channel-row">
-            <span class="channel-idx">02</span>
-            <img src="/resources/images/social/youtube.webp" alt="유튜브" class="channel-ico" width="28" height="28">
-            <span class="channel-name">유튜브</span>
-            <span class="channel-desc">메인 유튜브 채널</span>
-            <span class="channel-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.youtube.com/@2reon" target="_blank" class="channel-row">
-            <span class="channel-idx">03</span>
-            <img src="/resources/images/social/youtube.webp" alt="유튜브" class="channel-ico" width="28" height="28">
-            <span class="channel-name">다시보기</span>
-            <span class="channel-desc">방송 다시보기 채널</span>
-            <span class="channel-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://x.com/lrion_125" target="_blank" class="channel-row">
-            <span class="channel-idx">04</span>
-            <img src="/resources/images/social/x.webp" alt="X" class="channel-ico" width="28" height="28">
-            <span class="channel-name">X / Twitter</span>
-            <span class="channel-desc">공지 및 소통</span>
-            <span class="channel-arrow">↗</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://cafe.naver.com/dlfldhs0809" target="_blank" class="channel-row">
-            <span class="channel-idx">05</span>
-            <img src="/resources/images/social/naver-cafe.png" alt="네이버 카페" class="channel-ico" width="28" height="28">
-            <span class="channel-name">팬카페</span>
-            <span class="channel-desc">네이버 팬카페</span>
-            <span class="channel-arrow">↗</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <%-- ===== About note ===== --%>
-  <section class="section about-section">
-    <div class="shell">
-      <div class="about-slab scroll-animate fade-in">
-        <span class="about-quote">“</span>
+  <%-- ===== 채널 ===== --%>
+  <section class="links-section">
+    <div class="shell links-grid">
+      <div>
+        <h2 class="sec-head__title">채널과 SNS</h2>
         <p class="about-text">
           이 사이트는 이리온을 응원하는 예티가 만든 <strong>비공식 팬사이트</strong>입니다.
         </p>
-        <span class="about-sign idx">— Yeti / Fan Archive</span>
       </div>
+      <ul class="link-list">
+        <li>
+          <a href="https://chzzk.naver.com/live/63368ec9081dc85e61d0e4310b7e1602" target="_blank" class="link-row">
+            <span class="link-row-name">치지직</span>
+            <span class="link-row-desc">메인 방송 플랫폼</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@2leon0809" target="_blank" class="link-row">
+            <span class="link-row-name">유튜브</span>
+            <span class="link-row-desc">메인 유튜브 채널</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@2reon" target="_blank" class="link-row">
+            <span class="link-row-name">다시보기</span>
+            <span class="link-row-desc">방송 다시보기 채널</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://x.com/lrion_125" target="_blank" class="link-row">
+            <span class="link-row-name">X / Twitter</span>
+            <span class="link-row-desc">공지 및 소통</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://cafe.naver.com/dlfldhs0809" target="_blank" class="link-row">
+            <span class="link-row-name">팬카페</span>
+            <span class="link-row-desc">네이버 팬카페</span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -312,7 +276,6 @@
 
 <jsp:include page="/WEB-INF/views/layout/jquery.jsp"/>
 <script src="/resources/js/core/common.js"></script>
-<script src="/resources/js/core/scroll-animations.js"></script>
 <script src="/resources/js/pages/info.js"></script>
 </body>
 </html>

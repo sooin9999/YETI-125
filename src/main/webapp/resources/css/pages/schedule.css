@@ -1,390 +1,217 @@
-/* YETI-125 — Schedule page */
+/* 방송 일정 — 달력(7) + 다가오는 일정(5) */
 
 main { padding-top: var(--head-total); }
 
-/* Schedule grid — calendar (7) + upcoming rail (5) */
+.sched-section { padding-bottom: clamp(72px, 8.8vw, 128px); }
 .sched-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-    gap: 0;
-    border: 1px solid var(--ink-line);
-    background: var(--ink-raise);
-    box-shadow: 0 10px 30px -16px rgba(var(--shadow-rgb), 0.22);
+    grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+    gap: var(--gap);
+    align-items: start;
 }
-.sched-cal {
-    padding: clamp(20px, 3vw, 36px);
-    border-right: 1px solid var(--ink-line);
-    background: var(--ink-raise);
-    min-width: 0;
-}
-.sched-upcoming {
-    padding: clamp(24px, 3vw, 40px);
-    background: var(--frost-soft);
-    min-width: 0;
-}
+.sched-cal { min-width: 0; }
 
-/* Legend */
-.legend {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    flex-wrap: wrap;
-    padding-bottom: 18px;
-    margin-bottom: 18px;
-    border-bottom: 1px solid var(--ink-line);
-}
-.legend-head { white-space: nowrap; }
-.legend-items {
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-}
-.legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-family: var(--f-mono);
-    font-size: 0.74rem;
-    color: var(--bone-dim);
-}
-.legend-swatch {
-    width: 10px; height: 10px;
-    display: block;
-}
+.legend { margin-bottom: 18px; }
+.legend-items { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.legend-item { display: flex; align-items: center; gap: 8px; color: var(--bone-dim); }
+.legend-swatch { width: 10px; height: 10px; border-radius: 50%; }
 
-/* FullCalendar 테마 덮어쓰기 — ink/frost 토큰으로 */
+/* FullCalendar 덮어쓰기 — 토큰으로 */
 .calendar-wrapper {
     --fc-border-color: var(--ink-line);
     --fc-page-bg-color: transparent;
-    --fc-neutral-bg-color: var(--ink-raise);
-    --fc-today-bg-color: rgba(78, 168, 216, 0.12);
+    --fc-neutral-bg-color: var(--paper);
+    --fc-today-bg-color: var(--frost-soft);
     --fc-event-border-color: transparent;
-    --fc-list-event-hover-bg-color: var(--ink-raise);
+    --fc-list-event-hover-bg-color: var(--paper);
 }
+.fc { font-family: var(--f-kr); color: var(--bone); }
 
-.fc {
-    font-family: var(--f-mono);
-    color: var(--bone);
-}
-
-/* toolbar */
-.fc .fc-toolbar.fc-header-toolbar {
-    margin-bottom: 20px;
-    gap: 12px;
-    flex-wrap: wrap;
-}
+.fc .fc-toolbar.fc-header-toolbar { margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
 .fc .fc-toolbar-title {
     font-family: var(--f-display);
-    font-size: clamp(1.4rem, 3vw, 2.1rem);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    color: var(--bone);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
 }
 
-/* toolbar buttons */
 .fc .fc-button,
 .fc .fc-button-primary {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--bone);
     background: transparent;
     border: 1px solid var(--ink-line-2);
-    color: var(--bone-dim);
-    font-family: var(--f-mono);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 8px 13px;
-    border-radius: 0;
+    border-radius: var(--r);
     box-shadow: none !important;
-    transition: all var(--t-fast);
 }
 .fc .fc-button-primary:not(:disabled):hover {
-    background: var(--ink-line);
     color: var(--bone);
+    background: var(--frost-soft);
     border-color: var(--ink-line-2);
 }
 .fc .fc-button-primary:not(:disabled).fc-button-active,
 .fc .fc-button-primary:not(:disabled):active {
-    background: var(--frost);
-    border-color: var(--frost);
-    color: #fff;
+    color: var(--on-navy);
+    background: var(--navy);
+    border-color: var(--navy);
 }
 .fc .fc-button-primary:disabled {
+    color: var(--bone-faint);
     background: transparent;
     border-color: var(--ink-line);
-    color: var(--bone-faint);
     opacity: 1;
 }
-.fc .fc-button:focus { box-shadow: none !important; }
-.fc .fc-button-group > .fc-button { margin: 0; }
-.fc .fc-button-group > .fc-button:not(:last-child) {
-    border-right: none;
-}
+.fc .fc-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-/* column headers */
-.fc .fc-col-header-cell {
-    background: var(--ink-raise);
-    padding: 12px 0;
-}
 .fc .fc-col-header-cell-cushion {
-    font-family: var(--f-mono);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--frost);
-    padding: 4px;
-}
-
-/* day cells */
-.fc .fc-daygrid-day-frame { min-height: 92px; }
-.fc .fc-daygrid-day-number {
-    font-family: var(--f-mono);
-    font-size: 0.78rem;
-    color: var(--bone-dim);
-    padding: 8px 10px;
-}
-.fc .fc-day-today .fc-daygrid-day-number { color: var(--frost); }
-.fc .fc-day-other .fc-daygrid-day-number { color: var(--bone-faint); }
-.fc .fc-daygrid-day.fc-day-today {
-    background: var(--fc-today-bg-color);
-}
-
-/* events — squared chips with a left bar (JS sets borderLeftColor) */
-.fc .fc-daygrid-event {
-    border-radius: 0;
-    border: none;
-    border-left: 3px solid var(--frost);
-    background: var(--ink-line);
-    padding: 3px 7px;
-    margin: 2px 4px;
-    transition: background var(--t-fast);
-}
-.fc .fc-daygrid-event:hover { background: var(--ink-line-2); }
-.fc .fc-event-title,
-.fc .fc-event-time {
-    font-family: var(--f-mono);
-    font-size: 0.72rem;
+    padding: 10px 4px;
+    font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--bone);
-}
-.fc .fc-daygrid-event-dot { display: none; }
-
-/* "more" link */
-.fc .fc-daygrid-more-link {
-    font-family: var(--f-mono);
-    font-size: 0.68rem;
-    color: var(--frost);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-
-/* popover */
-.fc .fc-popover {
-    background: var(--ink-raise);
-    border: 1px solid var(--ink-line-2);
-    border-radius: 0;
-}
-.fc .fc-popover-header {
-    background: var(--ink-line);
-    color: var(--bone);
-    font-family: var(--f-mono);
-}
-
-/* list view */
-.fc .fc-list {
-    border-color: var(--ink-line);
-}
-.fc .fc-list-day-cushion {
-    background: var(--frost-soft);
-}
-.fc .fc-list-day-text,
-.fc .fc-list-day-side-text {
-    font-family: var(--f-mono);
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--frost);
-}
-.fc .fc-list-event:hover td {
-    background: var(--frost-soft);
-}
-.fc .fc-list-event-title,
-.fc .fc-list-event-time {
-    font-family: var(--f-mono);
-    font-size: 0.82rem;
-    color: var(--bone);
-}
-.fc .fc-list-event-dot {
-    border-color: var(--frost);
-}
-.fc .fc-list-empty {
-    background: transparent;
-    font-family: var(--f-mono);
     color: var(--bone-dim);
 }
+.fc .fc-daygrid-day-frame { min-height: 104px; }
+.fc .fc-daygrid-day-number {
+    padding: 8px 10px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+.fc .fc-day-today .fc-daygrid-day-number { font-weight: 700; }
+.fc .fc-day-other .fc-daygrid-day-top { opacity: 1; }
+.fc .fc-day-other .fc-daygrid-day-number { color: var(--bone-faint); }
+
+/* 일정 한 줄 — 유형 색 점, 시각, 제목 */
+.fc .fc-daygrid-event {
+    margin: 1px 4px;
+    padding: 3px 5px;
+    color: var(--bone);
+    border-radius: 2px;
+}
+.fc .fc-daygrid-event:hover { background: var(--frost-soft); }
+.fc .fc-event-title,
+.fc .fc-event-time { font-size: 0.8125rem; font-weight: 500; }
+/* 칸이 좁아 시각과 제목을 두 줄로 — 제목은 두 줄까지 */
+.fc .fc-daygrid-dot-event { flex-wrap: wrap; }
+.fc .fc-daygrid-dot-event .fc-event-title {
+    flex: 1 0 100%;
+    max-width: 100%;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.fc .fc-event-time { font-variant-numeric: tabular-nums; }
+.fc .fc-daygrid-event-dot { flex: none; margin: 0 5px 0 0; border-width: 4px; }
+.fc .fc-daygrid-more-link { font-size: 0.8125rem; font-weight: 600; color: var(--frost); }
+
+.fc .fc-popover { background: var(--ink-raise); border: 1px solid var(--ink-line-2); border-radius: var(--r); }
+.fc .fc-popover-header { color: var(--bone); background: var(--paper); }
+
+.fc .fc-list { border-color: var(--ink-line); }
+.fc .fc-list-day-cushion { background: var(--paper); }
+.fc .fc-list-day-text,
+.fc .fc-list-day-side-text { font-size: 0.9375rem; font-weight: 600; }
+.fc .fc-list-event:hover td { background: var(--frost-soft); }
+.fc .fc-list-event-title,
+.fc .fc-list-event-time { font-size: 1rem; }
+.fc .fc-list-empty { color: var(--bone-dim); background: transparent; }
 
 /* 다가오는 일정 — schedule.js 가 그린다 */
-.upcoming-head { margin-bottom: 28px; }
-.upcoming-head .kicker { margin-bottom: 14px; }
-.upcoming-title {
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    color: var(--bone);
+.sched-upcoming {
+    min-width: 0;
+    padding: 40px clamp(20px, 2.2vw, 32px) 16px;
+    border-radius: 0 0 var(--r) var(--r);
 }
-
-.upcoming-list {
-    display: flex;
-    flex-direction: column;
+.upcoming-title {
+    margin-bottom: 14px;
+    font-family: var(--f-display);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
 }
 .upcoming-item {
     display: grid;
-    grid-template-columns: 64px 1fr;
-    gap: 18px;
-    align-items: center;
-    padding: 20px 0;
-    border-top: 1px solid var(--ink-line);
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--navy-line);
     cursor: pointer;
-    transition: padding-left var(--t-fast), background var(--t-fast);
 }
-.upcoming-item:last-child { border-bottom: 1px solid var(--ink-line); }
-.upcoming-item:hover {
-    padding-left: 10px;
-    background: var(--ink-raise);
-}
-
-.upcoming-date {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: var(--ink-raise);
-    border: 1px solid var(--rose);
-    padding: 10px 4px;
-}
-.upcoming-month {
-    font-family: var(--f-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.16em;
-    color: var(--rose-deep);
-}
+.upcoming-date { display: flex; flex-direction: column; }
+.upcoming-month { font-size: 0.9375rem; line-height: 1.3; color: var(--on-navy-dim); }
 .upcoming-day {
     font-family: var(--f-display);
-    font-size: 1.7rem;
-    line-height: 1;
-    color: var(--bone);
-}
-
-.upcoming-info {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-width: 0;
-}
-.upcoming-type {
-    font-family: var(--f-mono);
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    width: fit-content;
-    padding: 3px 8px;
-    border: 1px solid currentColor;
-}
-.upcoming-type.type-justchat { color: var(--t-chat); }
-.upcoming-type.type-game     { color: var(--t-game); }
-.upcoming-type.type-karaoke  { color: var(--t-song); }
-.upcoming-type.type-collab   { color: var(--t-collab); }
-
-.upcoming-item-title {
-    font-family: var(--f-kr);
-    font-size: 0.96rem;
-    font-weight: 500;
-    color: var(--bone);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.upcoming-time {
-    font-family: var(--f-mono);
-    font-size: 0.74rem;
-    color: var(--bone-faint);
-}
-
-/* empty state */
-.upcoming-empty {
-    text-align: center;
-    padding: 60px 0;
-}
-.upcoming-empty-mark {
-    font-family: var(--f-display);
-    font-size: 2.4rem;
-    color: var(--frost);
-    display: block;
-    margin-bottom: 12px;
-}
-.upcoming-empty p {
-    font-family: var(--f-mono);
-    font-size: 0.84rem;
-    color: var(--bone-dim);
-}
-
-/* 상세 모달 내용 — schedule.js 가 그린다 */
-#scheduleDetail { padding: 36px 30px 30px; }
-
-.detail-header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding-bottom: 20px;
-    margin-bottom: 8px;
-    border-bottom: 1px solid var(--ink-line);
-}
-.detail-color {
-    width: 14px; height: 36px;
-    flex-shrink: 0;
-}
-.detail-title {
-    font-family: var(--f-display);
-    font-size: 1.6rem;
+    font-size: 2.25rem;
+    font-weight: 700;
     line-height: 1.1;
-    text-transform: uppercase;
-    color: var(--bone);
+    letter-spacing: -0.03em;
 }
-.detail-row {
-    display: flex;
-    gap: 14px;
-    padding: 16px 0;
-    border-bottom: 1px solid var(--ink-line);
+.upcoming-info { min-width: 0; }
+.upcoming-item-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
-.detail-row:last-child { border-bottom: none; }
-.detail-icon { font-size: 1rem; flex-shrink: 0; }
-.detail-content { display: flex; flex-direction: column; gap: 4px; }
-.detail-label {
-    font-family: var(--f-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--bone-faint);
-}
-.detail-value {
-    font-family: var(--f-mono);
-    font-size: 0.9rem;
-    color: var(--bone);
-    line-height: 1.6;
-}
-
-/* Responsive */
-@media (max-width: 920px) {
-    .sched-grid { grid-template-columns: 1fr; }
-    .sched-cal {
-        border-right: none;
-        border-bottom: 1px solid var(--ink-line);
+@media (hover: hover) {
+    .upcoming-item:hover .upcoming-item-title {
+        text-decoration: underline;
+        text-decoration-color: var(--gold);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
     }
 }
+.upcoming-time,
+.upcoming-type { margin-right: 12px; font-size: 0.9375rem; color: var(--on-navy-dim); font-variant-numeric: tabular-nums; }
+.upcoming-type::before {
+    content: "";
+    display: inline-block;
+    width: 8px; height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+/* 점만 유형 색, 글자는 흰색 계열 — 색은 달력 범례와 같다 */
+.upcoming-type.type-justchat::before { background: #8fcf9d; }
+.upcoming-type.type-game::before     { background: #a9acf0; }
+.upcoming-type.type-karaoke::before  { background: #e3cd8c; }
+.upcoming-type.type-collab::before   { background: #eca6c6; }
+.upcoming-empty { padding: 24px 0 32px; color: var(--on-navy-dim); }
 
+/* 상세 모달 내용 — schedule.js 가 그린다 */
+#scheduleDetail { padding: 30px 28px 26px; }
+.detail-header { display: flex; gap: 14px; margin-bottom: 18px; padding-right: 40px; }
+.detail-color { flex: none; width: 12px; height: 12px; margin-top: 12px; border-radius: 50%; }
+.detail-title {
+    font-family: var(--f-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.03em;
+}
+.detail-row { padding: 13px 0; border-top: 1px solid var(--ink-line); }
+.detail-content { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+.detail-label { color: var(--bone-dim); }
+
+@media (max-width: 1000px) {
+    .sched-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+}
 @media (max-width: 560px) {
     /* 칸 폭이 40px 남짓이라 유형 색 막대로만(색은 dot 의 인라인 border-color) */
     .fc-daygrid-event .fc-event-time,
     .fc-daygrid-event .fc-event-title,
-    .fc-daygrid-event .fc-event-title-container { display: none; }
+    .fc-daygrid-event .fc-event-title-container,
+    .fc .fc-daygrid-dot-event .fc-event-title { display: none; }
     .fc .fc-daygrid-dot-event {
         display: block;
         background: transparent;
@@ -405,20 +232,8 @@ main { padding-top: var(--head-total); }
     }
     .fc .fc-daygrid-day-events { min-height: 0; }
 
-    .fc .fc-toolbar.fc-header-toolbar {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-    }
-    /* 세로로 쌓인 툴바가 화면을 잡아먹지 않게 간격 축소 */
-    .fc .fc-toolbar-chunk { margin: 0; }
-
-    /* 터치 화면이라 최소 44px 확보 */
-    .fc .fc-button,
-    .fc .fc-button-primary {
-        min-height: 44px;
-        padding: 0 14px;
-    }
-
-    .fc .fc-daygrid-day-frame { min-height: 64px; }
+    .fc .fc-toolbar.fc-header-toolbar { align-items: center; }
+    .fc .fc-toolbar-chunk:nth-child(2) { order: -1; width: 100%; }
+    .fc .fc-daygrid-day-frame { min-height: 60px; }
+    .fc .fc-daygrid-day-number { padding: 6px; }
 }

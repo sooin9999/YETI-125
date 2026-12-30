@@ -18,10 +18,10 @@
     </div>
     <div class="clip-modal-links">
       <a id="clipModalPage" class="clip-modal-link" href="/clips">
-        이 클립 페이지 <span class="btn-arrow">→</span>
+        이 클립 페이지
       </a>
       <a id="clipModalOrigin" class="clip-modal-origin" href="https://chzzk.naver.com/" target="_blank" rel="noopener">
-        치지직에서 원본 보기 <span class="btn-arrow">↗</span>
+        치지직에서 원본 보기
       </a>
     </div>
   </div>

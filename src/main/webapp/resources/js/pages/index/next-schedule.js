@@ -52,6 +52,7 @@ function showNextSchedule(event) {
     if (!at) return;
 
     $('#heroNextTitle').text(event.title || '').attr('title', event.title || '');
+    $('#heroNextWhen').text(formatWhen(at));
     $('#heroOfflineCopy').hide();
     $('#heroNext').prop('hidden', false);
 
@@ -64,12 +65,24 @@ function showNextSchedule(event) {
             loadNextSchedule();
             return;
         }
-        $('#heroNextCountdown').text(formatTimeLeft(left));
+        $('#heroNextCountdown').html(timeLeftHtml(left));
     };
 
     tick();
     // 분 단위 표시라 30초면 충분
     nextScheduleTimer = setInterval(tick, 30000);
+}
+
+/** "12월 31일 목요일 08:00" */
+function formatWhen(at) {
+    return (at.getMonth() + 1) + '월 ' + at.getDate() + '일 ' +
+        '일월화수목금토'.charAt(at.getDay()) + '요일 ' +
+        String(at.getHours()).padStart(2, '0') + ':' + String(at.getMinutes()).padStart(2, '0');
+}
+
+/** 숫자는 크게, 단위는 작게. 값은 formatTimeLeft 가 만든 숫자와 단위뿐이다 */
+function timeLeftHtml(ms) {
+    return formatTimeLeft(ms).replace(/(\d+)(일|시간|분)/g, '$1<small>$2</small>');
 }
 
 /** 남은 시간 표기 — "2일 4시간" · "3시간 20분" · "12분" */

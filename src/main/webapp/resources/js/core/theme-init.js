@@ -1,5 +1,5 @@
 /**
- * 첫 페인트 전 초기화 — 테마 확정과 폰트 대기. <head> 에서 동기 로드.
+ * 첫 페인트 전 테마 확정. <head> 에서 동기 로드.
  * 다른 스크립트는 </body> 앞이라 첫 페인트 뒤에 실행돼 이 일을 못 맡는다
  */
 (function () {
@@ -80,35 +80,6 @@
             run();
         }
     }
-
-    // 인트로 텍스트만 폰트를 기다린다. 대상은 Anton + JetBrains Mono(1.1KB)뿐 —
-    // Noto Sans KR(90.8KB)까지 기다리면 문이 늦게 열린다
-    var FONTS_TIMEOUT_MS = 1500;
-    var fontsSettled = false;
-
-    function fontsReady() {
-        if (fontsSettled) return;
-        fontsSettled = true;
-        root.classList.remove('fonts-pending');
-    }
-
-    // JS 가 꺼져 있으면 클래스가 안 붙어 바로 보인다
-    root.classList.add('fonts-pending');
-
-    // 폰트 서버가 막히면 영영 오지 않음
-    setTimeout(fontsReady, FONTS_TIMEOUT_MS);
-
-    // @font-face 는 스타일시트 파싱 뒤에 등록 — 그전에 물으면 없다고 답한다
-    document.addEventListener('DOMContentLoaded', function () {
-        if (!document.fonts || !document.fonts.load) {
-            fontsReady();
-            return;
-        }
-        Promise.all([
-            document.fonts.load('400 100px Anton'),
-            document.fonts.load('400 16px "JetBrains Mono"')
-        ]).then(fontsReady, fontsReady);
-    });
 
     window.YetiTheme = {
         // 현재 칠해진 색

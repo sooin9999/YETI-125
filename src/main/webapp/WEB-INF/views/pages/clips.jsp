@@ -69,10 +69,6 @@
   <link rel="stylesheet" href="/resources/css/components/media-card.css">
   <link rel="stylesheet" href="/resources/css/components/clip-modal.css">
   <link rel="stylesheet" href="/resources/css/pages/clips.css">
-  <link rel="stylesheet" href="/resources/css/base/scroll-animations.css">
-  <%-- 리퀴드 글래스 재질 — 페이지 CSS 뒤에 와야 덮는다 --%>
-  <link rel="stylesheet" href="/resources/css/base/liquid-glass.css">
-  <script type="module" src="/resources/js/core/glass.js"></script>
 </head>
 <body>
 
@@ -86,24 +82,16 @@
   <%-- ===== Page masthead ===== --%>
   <section class="page-masthead">
     <div class="shell">
-      <div class="masthead-grid">
-        <div class="masthead-lead">
-          <span class="kicker">Archive / No.125</span>
-          <h1 class="masthead-title display">클립<br><em>아카이브</em></h1>
-        </div>
-        <div class="masthead-aside">
-          <p class="masthead-copy">
-            시청자들이 잘라 남긴 순간들. 치지직에서 자동으로 모으고,
-            클립을 누르면 그 클립만의 주소로 넘어갑니다.
-          </p>
-          <span class="idx">003 — Clips</span>
-        </div>
-      </div>
+      <h1 class="masthead-title display">클립 아카이브</h1>
+      <p class="masthead-copy">
+        시청자들이 잘라 남긴 순간들. 치지직에서 자동으로 모으고,
+        클립을 누르면 그 클립만의 주소로 넘어갑니다.
+      </p>
     </div>
   </section>
 
   <%-- ===== Controls + grid ===== --%>
-  <section class="section clips-section">
+  <section class="clips-section">
     <div class="shell">
 
       <div class="clips-controls">
@@ -112,14 +100,13 @@
           <label class="sr-only" for="clipSearch">클립 제목 검색</label>
           <input type="search" id="clipSearch" name="q" class="clips-search-input"
                  placeholder="제목으로 검색" autocomplete="off" maxlength="50">
-          <button type="submit" class="clips-search-btn" aria-label="검색">↵</button>
+          <button type="submit" class="clips-search-btn" >검색</button>
         </form>
 
-        <%-- lg-segmented — 라디오 그룹 역할과 화살표 키는 라이브러리가 붙인다. 정렬 상태는 clips.js --%>
-        <lg-segmented class="clips-sort" label="정렬" value="popular">
-          <button type="button" class="clips-sort-btn is-active" data-sort="popular" value="popular">인기순</button>
-          <button type="button" class="clips-sort-btn" data-sort="latest" value="latest">최신순</button>
-        </lg-segmented>
+        <div class="clips-sort" role="group" aria-label="정렬">
+          <button type="button" class="clips-sort-btn is-active" data-sort="popular" aria-pressed="true">인기순</button>
+          <button type="button" class="clips-sort-btn" data-sort="latest" aria-pressed="false">최신순</button>
+        </div>
       </div>
 
       <p id="clipsCount" class="clips-count" hidden></p>
@@ -127,11 +114,11 @@
       <div id="clipsContainer" class="card-grid"></div>
 
       <div id="clipsLoading" class="feed-state" style="display: none;">
-        <span class="feed-state-mark">↻</span> 클립을 불러오는 중
+        클립을 불러오는 중
       </div>
 
       <div id="clipsEmpty" class="feed-state" style="display: none;">
-        <span class="feed-state-mark">∅</span> 클립을 찾지 못했습니다
+        클립을 찾지 못했습니다
       </div>
 
       <div id="clipsMore" class="feed-more" style="display: none;">
@@ -153,7 +140,6 @@
 
 <jsp:include page="/WEB-INF/views/layout/jquery.jsp"/>
 <script src="/resources/js/core/common.js"></script>
-<script src="/resources/js/core/scroll-animations.js"></script>
 <script src="/resources/js/components/media-card.js"></script>
 <script src="/resources/js/components/clip-modal.js"></script>
 <script src="/resources/js/pages/clips.js"></script>

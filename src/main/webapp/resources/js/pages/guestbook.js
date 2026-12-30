@@ -143,11 +143,6 @@ function renderGuestbook(entries, append, startOrdinal) {
     } else {
         $('#gbList').html(html);
     }
-
-    // 카드는 나중에 그려지므로 관찰자에 다시 등록(scroll-animations.js)
-    if (typeof window.observeNewElements === 'function') {
-        window.observeNewElements();
-    }
 }
 
 /**
@@ -160,7 +155,7 @@ function guestbookCard(entry, ordinal) {
     const content = YetiUtil.escapeHtml(entry.content);
     const date = YetiUtil.formatDate(entry.regDate, 'datetime');
 
-    let card = '<article class="gb-card scroll-animate scale-in">';
+    let card = '<article class="gb-card">';
 
     if (gbIsAdmin()) {
         card += '<button type="button" class="gb-card-delete" aria-label="이 방명록 삭제"' +
@@ -175,7 +170,7 @@ function guestbookCard(entry, ordinal) {
 
     if (entry.cheer) {
         card += '<div class="gb-card-cheer">' +
-                '<span class="gb-card-cheer-label">Cheer</span>' +
+                '<span class="gb-card-cheer-label">응원</span>' +
                 '<span class="gb-card-cheer-text">' + YetiUtil.escapeHtml(entry.cheer) + '</span>' +
                 '</div>';
     }

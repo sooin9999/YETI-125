@@ -27,11 +27,6 @@
 <jsp:include page="/WEB-INF/views/layout/head-assets.jsp"/>
   <link rel="stylesheet" href="/resources/css/base/common.css">
   <link rel="stylesheet" href="/resources/css/pages/guestbook.css">
-  <%-- 카드 등장 효과. guestbook.js 가 observeNewElements() 로 재등록 --%>
-  <link rel="stylesheet" href="/resources/css/base/scroll-animations.css">
-  <%-- 리퀴드 글래스 재질 — 페이지 CSS 뒤에 와야 덮는다 --%>
-  <link rel="stylesheet" href="/resources/css/base/liquid-glass.css">
-  <script type="module" src="/resources/js/core/glass.js"></script>
 </head>
 <%-- data-admin 은 삭제 버튼 표시만 결정. 브라우저에서 Y 로 고쳐도
      삭제 요청은 /admin/* 필터에 막힌다 --%>
@@ -48,7 +43,6 @@
     <div class="shell">
       <div class="gb-hero-inner">
         <div>
-          <span class="kicker">Archive / Anniversary</span>
           <h1 class="gb-hero-title">
             눈이 내린 지 세 번째 해,<br>
             <em>축하 한마디</em>를 남겨 주세요
@@ -60,7 +54,7 @@
         </div>
 
         <div class="gb-hero-meta">
-          <span class="gb-hero-meta-label">Entries</span>
+          <span class="gb-hero-meta-label">남겨진 축하</span>
           <span class="gb-hero-meta-value" id="gbTotal">0</span>
         </div>
       </div>
@@ -95,7 +89,7 @@
         </div>
 
         <button type="submit" id="gbSubmit" class="btn btn-primary">
-          축하 남기기 <span class="btn-arrow">→</span>
+          축하 남기기
         </button>
       </form>
     </div>
@@ -105,7 +99,7 @@
   <section class="section gb-list-section">
     <div class="shell">
       <div class="sec-head">
-        <h2 class="sec-head__title">예티들의<br><em>축하</em></h2>
+        <h2 class="sec-head__title">예티들의 축하</h2>
         <p class="sec-head__aside">
           남겨진 축하가 최신순으로 쌓입니다. 번호는 몇 번째 축하인지를 뜻합니다.
         </p>
@@ -114,13 +108,12 @@
       <div id="gbList" class="gb-grid"></div>
 
       <div id="gbEmpty" class="gb-state" style="display: none;">
-        <span class="gb-state-mark">∅</span>
         아직 남겨진 축하가 없습니다
       </div>
 
       <div class="gb-more" id="gbMore" style="display: none;">
         <button type="button" id="gbMoreBtn" class="btn">
-          더 보기 <span class="btn-arrow">↓</span>
+          더 보기
         </button>
       </div>
     </div>
@@ -134,7 +127,6 @@
 
 <jsp:include page="/WEB-INF/views/layout/jquery.jsp"/>
 <script src="/resources/js/core/common.js"></script>
-<script src="/resources/js/core/scroll-animations.js"></script>
 <script src="/resources/js/pages/guestbook.js"></script>
 </body>
 </html>

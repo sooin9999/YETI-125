@@ -24,7 +24,7 @@ function thumbFallbackHtml(adult) {
             '</div>';
     }
     return '<div class="thumb-fallback" role="img" aria-label="썸네일 없음">' +
-        '<span class="thumb-fallback-note">No Thumbnail</span>' +
+        '<span class="thumb-fallback-note">썸네일 없음</span>' +
         '</div>';
 }
 

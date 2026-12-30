@@ -72,15 +72,9 @@ function writeStateToUrl() {
 function syncControls() {
     $('#clipSearch').val(archiveQuery);
     $('.clips-sort-btn').each(function() {
-        $(this).toggleClass('is-active', $(this).attr('data-sort') === archiveSort);
+        const active = $(this).attr('data-sort') === archiveSort;
+        $(this).toggleClass('is-active', active).attr('aria-pressed', String(active));
     });
-
-    // 정렬 렌즈(lg-segmented). 모듈보다 먼저 돌 수 있어 속성도 같이 적는다 — 붙을 때 속성을 읽는다
-    const seg = document.querySelector('lg-segmented.clips-sort');
-    if (seg) {
-        seg.setAttribute('value', archiveSort);
-        if (seg.buttons) seg.value = archiveSort;
-    }
 }
 
 function initControls() {
@@ -96,11 +90,6 @@ function initControls() {
 
     $('.clips-sort-btn').on('click', function() {
         applySort($(this).attr('data-sort'));
-    });
-    // 화살표 키로 옮기면 클릭 없이 change 만 온다. 클릭과 겹쳐 와도 applySort 가 한 번만 반영한다
-    $('.clips-sort').on('change', function(e) {
-        const detail = e.originalEvent && e.originalEvent.detail;
-        if (detail && detail.value) applySort(detail.value);
     });
 
     // 폼 제출 가로채기 — 못 가로채도 페이지가 다시 뜰 뿐 결과는 같다
@@ -250,32 +239,26 @@ function renderArchive(clips, append) {
 
         $container.append(
             '<a href="' + YetiUtil.attrUrl(href) + '"' +
-            ' class="clip-card scroll-animate scale-in"' +
+            ' class="clip-card"' +
             ' data-clip-id="' + YetiUtil.escapeHtml(clip.clipId) + '"' +
             ' data-clip-title="' + YetiUtil.escapeHtml(clip.clipTitle) + '">' +
             '<div class="clip-thumbnail">' +
             thumbnailOrFallback(clip.thumbnailUrl, clip.clipTitle, clip.adult) +
             '<span class="clip-duration">' + duration + '</span>' +
             '<div class="clip-play-overlay">' +
-            '<div class="clip-play-icon">▶</div>' +
+            '<div class="clip-play-icon"></div>' +
             '</div>' +
             '</div>' +
             '<div class="clip-info">' +
             '<h2 class="clip-title">' + YetiUtil.escapeHtml(clip.clipTitle) + '</h2>' +
             '<div class="clip-meta">' +
-            '<span class="clip-meta-item">👁 ' + viewCount + '</span>' +
-            '<span class="clip-meta-item">📅 ' + date + '</span>' +
+            '<span class="clip-meta-item">조회 ' + viewCount + '</span>' +
+            '<span class="clip-meta-item">' + date + '</span>' +
             '</div>' +
             '</div>' +
             '</a>'
         );
     });
-
-    setTimeout(function() {
-        if (typeof window.observeNewElements === 'function') {
-            window.observeNewElements();
-        }
-    }, 50);
 }
 
 function formatArchiveDuration(seconds) {

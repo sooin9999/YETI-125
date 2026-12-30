@@ -1,13 +1,12 @@
 /* 공용 스크립트 — 상단바, 모달, 토스트, YetiUtil */
 
 $(document).ready(function() {
-    // 모바일 메뉴는 하단 탭바(lg-navbar)라 여닫는 코드가 없다
+    // 모바일 메뉴는 화면 아래 띠(common.css)라 여닫는 코드가 없다
     initHeaderScrollState();
 });
 
 /**
- * 상단바 고정. 스크롤 시작 시 흐린 배경.
- * 방향에 따라 접는 동작은 iOS 사파리에서 흐림이 남아 쓰지 않는다(CSS 만 남음)
+ * 상단바 고정. 스크롤을 시작하면 아래에 선이 생긴다(is-stuck)
  */
 function initHeaderScrollState() {
     var header = document.querySelector('.header');
@@ -168,12 +167,6 @@ $(document).on('keydown', function(e) {
 let toastTimer = null;
 
 function showToast(message, type) {
-    // 유리 토스트(js/core/glass.js)가 실렸으면 그쪽으로. 모듈을 못 싣는 브라우저만 아래 #toast
-    if (window.YetiGlass) {
-        window.YetiGlass.toast(message, type);
-        return;
-    }
-
     const $toast = $('#toast');
     $toast.text(message)
         .removeClass('success error')

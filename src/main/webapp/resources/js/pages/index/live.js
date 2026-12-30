@@ -41,7 +41,7 @@ function showLiveHero(data) {
     }
 
     if (data.viewerCount) {
-        $('#liveViewers').text('👤 ' + YetiUtil.numberFormat(data.viewerCount) + '명 시청 중');
+        $('#liveViewers').text(YetiUtil.numberFormat(data.viewerCount) + '명 시청 중');
     }
 
     $('#defaultHero').hide();

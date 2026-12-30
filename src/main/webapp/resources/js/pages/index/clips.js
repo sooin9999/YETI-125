@@ -119,33 +119,27 @@ function renderClips(clips, append) {
 
         const clipHtml =
             '<a href="' + YetiUtil.attrUrl(clip.clipUrl) + '" target="_blank" rel="noopener"' +
-            ' class="clip-card scroll-animate scale-in"' +
+            ' class="clip-card"' +
             ' data-clip-id="' + YetiUtil.escapeHtml(clip.clipId) + '"' +
             ' data-clip-title="' + YetiUtil.escapeHtml(clip.clipTitle) + '">' +
             '<div class="clip-thumbnail">' +
             thumbnailOrFallback(clip.thumbnailUrl, clip.clipTitle, clip.adult) +
             '<span class="clip-duration">' + duration + '</span>' +
             '<div class="clip-play-overlay">' +
-            '<div class="clip-play-icon">▶</div>' +
+            '<div class="clip-play-icon"></div>' +
             '</div>' +
             '</div>' +
             '<div class="clip-info">' +
             '<h3 class="clip-title">' + YetiUtil.escapeHtml(clip.clipTitle) + '</h3>' +
             '<div class="clip-meta">' +
-            '<span class="clip-meta-item">👁 ' + viewCount + '</span>' +
-            '<span class="clip-meta-item">📅 ' + date + '</span>' +
+            '<span class="clip-meta-item">조회 ' + viewCount + '</span>' +
+            '<span class="clip-meta-item">' + date + '</span>' +
             '</div>' +
             '</div>' +
             '</a>';
 
         $container.append(clipHtml);
     });
-
-    setTimeout(function() {
-        if (typeof window.observeNewElements === 'function') {
-            window.observeNewElements();
-        }
-    }, 50);
 }
 
 function formatDuration(seconds) {

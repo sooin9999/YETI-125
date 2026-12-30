@@ -68,9 +68,6 @@
   </script>
   <link rel="stylesheet" href="/resources/css/base/common.css">
   <link rel="stylesheet" href="/resources/css/pages/schedule.css">
-  <%-- 리퀴드 글래스 재질 — 페이지 CSS 뒤에 와야 덮는다 --%>
-  <link rel="stylesheet" href="/resources/css/base/liquid-glass.css">
-  <script type="module" src="/resources/js/core/glass.js"></script>
 </head>
 <body>
 
@@ -84,30 +81,21 @@
   <%-- ===== Page masthead ===== --%>
   <section class="page-masthead">
     <div class="shell">
-      <div class="masthead-grid">
-        <div class="masthead-lead">
-          <span class="kicker">Archive / No.125</span>
-          <h1 class="masthead-title display">방송<br><em>일정</em></h1>
-        </div>
-        <div class="masthead-aside">
-          <p class="masthead-copy">
-            이리온의 라이브 스케줄. 캘린더에서 날짜를 선택하면 상세 정보를 볼 수 있습니다.
-          </p>
-          <span class="idx">002 — Schedule</span>
-        </div>
-      </div>
+      <h1 class="masthead-title display">방송 일정</h1>
+      <p class="masthead-copy">
+        캘린더에서 일정을 선택하면 상세 정보를 볼 수 있습니다.
+      </p>
     </div>
   </section>
 
   <%-- ===== Calendar + upcoming, asymmetric split ===== --%>
-  <section class="section sched-section">
+  <section class="sched-section">
     <div class="shell">
       <div class="sched-grid">
 
         <%-- calendar column --%>
         <div class="sched-cal">
           <div class="legend">
-            <span class="legend-head idx">일정 유형</span>
             <div class="legend-items">
               <span class="legend-item">
                 <span class="legend-swatch" style="background:#7fb58a;"></span>저스트 채팅
@@ -129,14 +117,10 @@
         </div>
 
         <%-- upcoming column --%>
-        <aside class="sched-upcoming">
-          <div class="upcoming-head">
-            <span class="kicker">Next Up</span>
-            <h2 class="upcoming-title display">다가오는<br>일정</h2>
-          </div>
+        <aside class="sched-upcoming trim">
+          <h2 class="upcoming-title">다가오는 일정</h2>
           <div id="upcomingEvents" class="upcoming-list"></div>
           <div id="upcomingEmpty" class="upcoming-empty" style="display: none;">
-            <span class="upcoming-empty-mark">∅</span>
             <p>예정된 일정이 없습니다</p>
           </div>
         </aside>
