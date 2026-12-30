@@ -391,6 +391,8 @@ body[data-admin="Y"] .gb-card-top { padding-right: 30px; }
 /* ---- 움직임 줄이기 -------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
+    .gb-skeleton-line { animation: none; }
+}
 
 .gb-form, .gb-card, .gb-skeleton, .gb-field input, .gb-field textarea { border-radius: var(--r); }
 .gb-list-section { padding-bottom: clamp(72px, 8.8vw, 128px); }
