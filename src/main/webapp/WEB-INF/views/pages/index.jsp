@@ -307,6 +307,19 @@
   </div>
 </div>
 
+<%-- ===== 리뉴얼 안내 — 한 사람에게 한 번, 정한 날까지만(renewal-notice.js) ===== --%>
+<div id="renewalModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="renewalTitle">
+  <div class="modal-content renewal-content" tabindex="-1">
+    <div class="renewal-head trim">
+      <h2 id="renewalTitle" class="renewal-title">사이트가 새 모습으로<br>바뀌었습니다</h2>
+    </div>
+    <div class="renewal-body">
+      <p>화면을 전부 새로 디자인했고, 휴대폰에서도 더 편하게 볼 수 있게 다듬었습니다.</p>
+      <button type="button" class="btn btn-primary" data-close-modal="renewalModal">둘러보기</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <%-- ===== Footer ===== --%>
@@ -322,5 +335,6 @@
 <script src="/resources/js/components/clip-modal.js"></script>
 <script src="/resources/js/pages/index/clips.js"></script>
 <script src="/resources/js/pages/index/videos.js"></script>
+<script src="/resources/js/pages/index/renewal-notice.js"></script>
 </body>
 </html>
