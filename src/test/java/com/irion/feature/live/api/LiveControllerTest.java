@@ -65,6 +65,36 @@ public class LiveControllerTest {
         assertNull(data(result).get("partial"));
     }
 
+    // ── 주간 인기 클립 (홈) ──────────────────────────────
+
+    /** 제목이 period 를 따라가므로 목록과 기간이 함께 나가야 한다 */
+    @Test
+    public void 최근_클립은_기간을_함께_알린다() throws Exception {
+        LiveController controller = controllerWith(ClipFeeds.of(clips("2024-01-01 10:00:00")),
+                ClipFeeds.recent("week", clips("2026-12-25 10:00:00", "2026-12-26 10:00:00", "2026-12-27 10:00:00")));
+
+        Map<String, Object> page = data(controller.getRecentClips(2, 0));
+
+        assertEquals("week", page.get("period"));
+        assertEquals(2, ((List<?>) page.get("clips")).size());
+        assertEquals(Boolean.TRUE, page.get("hasMore"));
+    }
+
+    @Test
+    public void 최근_클립이_없으면_전체_인기순으로_물러난다() throws Exception {
+        LiveController controller = controllerWith(ClipFeeds.of(clips("2024-01-01 10:00:00")), null);
+
+        Map<String, Object> page = data(controller.getRecentClips(6, 0));
+
+        assertEquals("all", page.get("period"));
+        assertEquals(1, ((List<?>) page.get("clips")).size());
+    }
+
+    @Test
+    public void 아무것도_못_받으면_최근_클립도_실패다() throws Exception {
+        assertFalse(controllerWith(null, null).getRecentClips(6, 0).isSuccess());
+    }
+
     @SuppressWarnings("unchecked")
     private static Map<String, Object> data(JsonResult result) {
         assertTrue("조회에 성공해야 한다", result.isSuccess());
@@ -72,8 +102,18 @@ public class LiveControllerTest {
     }
 
     /** 주어진 목록만 아는 캐시를 물린 컨트롤러 */
-    private static LiveController controllerWith(final LiveFeedService.ClipFeed feed) throws Exception {
+    private static LiveController controllerWith(LiveFeedService.ClipFeed feed) throws Exception {
+        return controllerWith(feed, null);
+    }
+
+    private static LiveController controllerWith(final LiveFeedService.ClipFeed feed,
+                                                 final LiveFeedService.RecentClips recent) throws Exception {
         LiveFeedService liveFeed = new LiveFeedService() {
+            @Override
+            public RecentClips getRecentClips() {
+                return recent;
+            }
+
             @Override
             public ClipFeed getAllClips() {
                 return feed;

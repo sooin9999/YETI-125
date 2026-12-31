@@ -96,6 +96,32 @@ public class LiveController {
         return JsonResult.success("조회 성공", result);
     }
 
+    /**
+     * 홈의 주간 인기 클립. period 는 week · month · all — 화면이 제목을 여기에 맞춘다.
+     * 최근 클립이 모자라거나 받지 못하면 전체 인기순으로 물러난다(홈이 비지 않게)
+     */
+    @GetMapping("/clips/recent")
+    @ResponseBody
+    public JsonResult getRecentClips(@RequestParam(defaultValue = "6") int limit,
+                                     @RequestParam(defaultValue = "0") int offset) {
+
+        LiveFeedService.RecentClips recent = liveFeed.getRecentClips();
+
+        if (recent == null) {
+            JsonResult fallback = getClips(limit, offset, null, null);
+            if (fallback.isSuccess()) {
+                @SuppressWarnings("unchecked")
+                Map<String, Object> data = (Map<String, Object>) fallback.getData();
+                data.put("period", "all");
+            }
+            return fallback;
+        }
+
+        Map<String, Object> result = paginate(recent.getClips(), "clips", Math.max(0, offset), clampLimit(limit));
+        result.put("period", recent.getPeriod());
+        return JsonResult.success("조회 성공", result);
+    }
+
     @GetMapping("/videos")
     @ResponseBody
     public JsonResult getVideos(@RequestParam(defaultValue = "6") int limit,

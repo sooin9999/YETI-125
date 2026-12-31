@@ -126,6 +126,18 @@ public class ChzzkClient {
                 cursor != null ? cursor[1] : null);
     }
 
+    /**
+     * 최근 며칠 안에 만들어진 클립을 인기순으로 한 페이지(최대 50개). 실패 시 null, 없으면 빈 목록.
+     * @param filterType 치지직이 받는 값만 — WITHIN_SEVEN_DAYS · WITHIN_THIRTY_DAYS. 그 외는 400
+     */
+    public List<Map<String, Object>> fetchRecentClips(String filterType) {
+        String apiUrl = "https://api.chzzk.naver.com/service/v1/channels/" + CHANNEL_ID
+                + "/clips?filterType=" + filterType + "&orderType=POPULAR&size=" + CLIP_PAGE_SIZE;
+
+        JsonNode root = fetchApi(apiUrl);
+        return (root == null) ? null : parseArray(root, this::parseClip);
+    }
+
     /** 최신순 다시보기 한 페이지. 실패 시 null */
     public List<Map<String, Object>> fetchVideoPage(int page) {
         String apiUrl = "https://api.chzzk.naver.com/service/v1/channels/" + CHANNEL_ID

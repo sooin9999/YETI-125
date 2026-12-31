@@ -184,7 +184,7 @@
   <section class="section media-section">
     <div class="shell">
       <div class="sec-head">
-        <h2 class="sec-head__title">인기 클립</h2>
+        <h2 id="clipsTitle" class="sec-head__title">주간 인기 클립</h2>
         <a href="/clips" class="sec-head__link">전체 클립 보기</a>
       </div>
 

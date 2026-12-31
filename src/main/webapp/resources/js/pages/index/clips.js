@@ -1,4 +1,4 @@
-/* 홈 — 인기 클립. 목록과 더보기.
+/* 홈 — 주간 인기 클립. 목록과 더보기.
    카드를 누르면 뜨는 모달은 components/clip-modal.js 가 맡는다 (아카이브와 공용) */
 
 /*
@@ -10,6 +10,13 @@
 */
 const HOME_CLIP_MAX = 18;
 
+/* 뜸한 주에는 서버가 기간을 넓혀 준다 — 제목이 실제 기간과 어긋나지 않게 맞춘다 */
+const CLIP_PERIOD_TITLES = {
+    week: '주간 인기 클립',
+    month: '월간 인기 클립',
+    all: '인기 클립'
+};
+
 let clipOffset = 0;
 let hasMoreClips = false;
 
@@ -20,7 +27,7 @@ function loadClips() {
     $('#clipsEmpty').hide();
 
     $.ajax({
-        url: '/live/clips',
+        url: '/live/clips/recent',
         type: 'GET',
         data: { limit: 6, offset: 0 },
         dataType: 'json',
@@ -34,6 +41,7 @@ function loadClips() {
                 clipOffset = response.data.nextOffset || 6;
 
                 if (clips && clips.length > 0) {
+                    $('#clipsTitle').text(CLIP_PERIOD_TITLES[response.data.period] || CLIP_PERIOD_TITLES.all);
                     renderClips(clips, false);
                     syncClipsMore();
                 } else {
@@ -57,7 +65,7 @@ function loadMoreClips() {
     $btn.prop('disabled', true).text('불러오는 중...');
 
     $.ajax({
-        url: '/live/clips',
+        url: '/live/clips/recent',
         type: 'GET',
         data: {
             limit: 6,

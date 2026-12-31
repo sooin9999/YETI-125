@@ -791,6 +791,92 @@ public class LiveFeedServiceTest {
         assertEquals(Boolean.TRUE, status.get("isLive"));
     }
 
+    // ── 주간 인기 클립 (홈) ───────────────────────────────
+
+    @Test
+    public void 이번_주_클립이_충분하면_주간으로_준다() throws Exception {
+        FakeChzzk chzzk = new FakeChzzk();
+        chzzk.weekClips = recent(6);
+        chzzk.monthClips = recent(30);
+        LiveFeedService service = serviceWith(chzzk);
+
+        LiveFeedService.RecentClips clips = service.getRecentClips();
+        service.getRecentClips();
+
+        assertEquals("week", clips.getPeriod());
+        assertEquals(6, clips.getClips().size());
+        assertEquals("주간이 충분하면 한 달은 묻지 않고, 그 뒤는 캐시가 답한다",
+                list("WITHIN_SEVEN_DAYS"), chzzk.recentFilters);
+    }
+
+    /** 방송을 쉰 주에 홈이 휑해지지 않게 */
+    @Test
+    public void 이번_주가_모자라면_한_달로_넓힌다() throws Exception {
+        FakeChzzk chzzk = new FakeChzzk();
+        chzzk.weekClips = recent(5);
+        chzzk.monthClips = recent(20);
+
+        LiveFeedService.RecentClips clips = serviceWith(chzzk).getRecentClips();
+
+        assertEquals("month", clips.getPeriod());
+        assertEquals(20, clips.getClips().size());
+    }
+
+    /** 적은 것은 장애가 아니다 — 요청마다 다시 물으면 안 된다 */
+    @Test
+    public void 한_달도_모자라면_null_이고_다시_묻지_않는다() throws Exception {
+        FakeChzzk chzzk = new FakeChzzk();
+        chzzk.weekClips = recent(0);
+        chzzk.monthClips = recent(5);
+        LiveFeedService service = serviceWith(chzzk);
+
+        assertNull(service.getRecentClips());
+        assertNull(service.getRecentClips());
+
+        assertEquals(2, chzzk.recentFilters.size());
+    }
+
+    @Test
+    public void 주간_조회가_실패하면_이전_목록으로_버틴다() throws Exception {
+        FakeChzzk chzzk = new FakeChzzk();
+        chzzk.weekClips = recent(8);
+        chzzk.monthClips = recent(30);
+        LiveFeedService service = serviceWith(chzzk);
+
+        service.getRecentClips();
+        expire(service, "recentClipsCache");
+        chzzk.weekClips = null; // 치지직 장애
+
+        LiveFeedService.RecentClips clips = service.getRecentClips();
+
+        assertEquals("실패를 '이번 주 클립 없음' 으로 읽으면 안 된다", "week", clips.getPeriod());
+        assertEquals(8, clips.getClips().size());
+    }
+
+    /** 두 캐시의 갱신 시각이 달라 생기는 틈 — 홈에서 누른 클립의 상세가 404 면 안 된다 */
+    @Test
+    public void 홈에_걸린_새_클립은_전량_목록에_없어도_찾는다() throws Exception {
+        FakeChzzk chzzk = new FakeChzzk();
+        chzzk.clipPage = finiteClipPages(2);
+        chzzk.weekClips = recent(6);
+        LiveFeedService service = serviceWith(chzzk);
+
+        assertNull(service.findClip("recent-0").getClip());
+        service.getRecentClips();
+
+        assertNotNull(service.findClip("recent-0").getClip());
+    }
+
+    private static List<Map<String, Object>> recent(int count) {
+        List<Map<String, Object>> clips = new ArrayList<Map<String, Object>>();
+        for (int i = 0; i < count; i++) {
+            Map<String, Object> clip = new HashMap<String, Object>();
+            clip.put("clipId", "recent-" + i);
+            clips.add(clip);
+        }
+        return clips;
+    }
+
     private static ListAppender<ILoggingEvent> captureLog() {
         ListAppender<ILoggingEvent> appender = new ListAppender<ILoggingEvent>();
         appender.start();
@@ -862,6 +948,17 @@ public class LiveFeedServiceTest {
                 clipCursors.add(clipUID);
             }
             return clipPage.apply(clipCalls.getAndIncrement());
+        }
+
+        /** 기간별 클립. null = 실패 */
+        List<Map<String, Object>> weekClips;
+        List<Map<String, Object>> monthClips;
+        final List<String> recentFilters = new ArrayList<String>();
+
+        @Override
+        public List<Map<String, Object>> fetchRecentClips(String filterType) {
+            recentFilters.add(filterType);
+            return "WITHIN_SEVEN_DAYS".equals(filterType) ? weekClips : monthClips;
         }
 
         @Override

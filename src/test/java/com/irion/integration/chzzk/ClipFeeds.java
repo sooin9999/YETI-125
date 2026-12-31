@@ -28,6 +28,10 @@ public final class ClipFeeds {
         return of(new ArrayList<Map<String, Object>>(Arrays.asList(clips)));
     }
 
+    public static LiveFeedService.RecentClips recent(String period, List<Map<String, Object>> clips) {
+        return new LiveFeedService.RecentClips(period, clips);
+    }
+
     /** 최소 구성의 클립 한 건 */
     public static Map<String, Object> clip(String id, String title, String createdAt, boolean adult) {
         Map<String, Object> clip = new HashMap<String, Object>();

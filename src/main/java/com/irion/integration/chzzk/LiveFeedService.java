@@ -52,6 +52,9 @@ public class LiveFeedService implements DisposableBean {
             (CLIP_MAX + CLIP_PAGES_PER_REQUEST * ChzzkClient.CLIP_PAGE_SIZE - 1)
                     / (CLIP_PAGES_PER_REQUEST * ChzzkClient.CLIP_PAGE_SIZE);
 
+    /** 홈 첫 화면을 채우는 개수. 이보다 적으면 기간을 넓힌다 */
+    static final int RECENT_MIN = 6;
+
     // 다시보기 페이지 상한 — 쌓이면 한 페이지를 넘음
     private static final int VIDEO_MAX_PAGES = 20;
 
@@ -67,10 +70,12 @@ public class LiveFeedService implements DisposableBean {
     // 싱글턴 — 참조만 교체, 갱신은 락으로 한 스레드만
     private final AtomicReference<Snapshot<Map<String, Object>>> liveStatusCache = new AtomicReference<>();
     private final AtomicReference<Snapshot<ClipFeed>> clipsCache = new AtomicReference<>();
+    private final AtomicReference<Snapshot<RecentClips>> recentClipsCache = new AtomicReference<>();
     private final AtomicReference<Snapshot<List<Map<String, Object>>>> videosCache = new AtomicReference<>();
 
     private final Object liveStatusLock = new Object();
     private final Object clipsLock = new Object();
+    private final Object recentClipsLock = new Object();
     private final Object videosLock = new Object();
 
     /** 확장 진행 중 여부. 확장은 락 밖에서, 겹치면 있는 만큼만 */
@@ -79,14 +84,15 @@ public class LiveFeedService implements DisposableBean {
     /** 뒤에서 도는 갱신이 있는지. 캐시마다 하나만 — 몰려도 예약은 한 번 */
     private final AtomicBoolean liveStatusRefreshing = new AtomicBoolean(false);
     private final AtomicBoolean clipsRefreshing = new AtomicBoolean(false);
+    private final AtomicBoolean recentClipsRefreshing = new AtomicBoolean(false);
     private final AtomicBoolean videosRefreshing = new AtomicBoolean(false);
 
     /**
-     * 뒤에서 하는 갱신용. 캐시 셋이 각자 한 번에 하나씩만 돌아 셋이면 충분하다.
+     * 뒤에서 하는 갱신용. 캐시 넷이 각자 한 번에 하나씩만 돌아 넷이면 충분하다.
      * 클립 전량 갱신(수 초)이 방송 상태 갱신을 붙잡지 않게 한 줄로 세우지 않는다.
      * 데몬 스레드 — 종료 처리를 놓쳐도 톰캣이 내려가는 것을 막지 않는다
      */
-    private final ExecutorService refreshPool = Executors.newFixedThreadPool(3, new java.util.concurrent.ThreadFactory() {
+    private final ExecutorService refreshPool = Executors.newFixedThreadPool(4, new java.util.concurrent.ThreadFactory() {
         private final AtomicInteger seq = new AtomicInteger();
 
         @Override
@@ -153,6 +159,28 @@ public class LiveFeedService implements DisposableBean {
         }
     }
 
+    /** 최근 인기 클립과 그 기간. 기간은 화면의 제목이 된다 */
+    public static final class RecentClips {
+        public static final String WEEK = "week";
+        public static final String MONTH = "month";
+
+        private final String period;
+        private final List<Map<String, Object>> clips;
+
+        RecentClips(String period, List<Map<String, Object>> clips) {
+            this.period = period;
+            this.clips = clips;
+        }
+
+        public String getPeriod() {
+            return period;
+        }
+
+        public List<Map<String, Object>> getClips() {
+            return clips;
+        }
+    }
+
     /** 방송 상태. 실패 시 null */
     public Map<String, Object> getLiveStatus() {
         return cached("방송 상태", liveStatusCache, liveStatusLock, liveStatusRefreshing,
@@ -164,6 +192,41 @@ public class LiveFeedService implements DisposableBean {
         ClipFeed feed = cached("클립", clipsCache, clipsLock, clipsRefreshing,
                 CACHE_DURATION, this::loadClips, LiveFeedService::deeperFeed);
         return (feed == null) ? null : extendClips(feed, need);
+    }
+
+    /** 홈의 주간 인기 클립. 뜸한 주에는 한 달로 넓힌다. 받지 못했거나 한 달도 모자라면 null */
+    public RecentClips getRecentClips() {
+        RecentClips recent = cached("최근 클립", recentClipsCache, recentClipsLock, recentClipsRefreshing,
+                CACHE_DURATION, this::loadRecentClips, null);
+        return (recent == null || recent.clips.size() < RECENT_MIN) ? null : recent;
+    }
+
+    /** 호출 실패(null)만 실패로 친다. 클립이 적은 것은 정상이라 그대로 캐시 — 요청마다 다시 묻지 않는다 */
+    private RecentClips loadRecentClips() {
+        List<Map<String, Object>> week = chzzk.fetchRecentClips("WITHIN_SEVEN_DAYS");
+        if (week == null) {
+            return null;
+        }
+        if (week.size() >= RECENT_MIN) {
+            return new RecentClips(RecentClips.WEEK, week);
+        }
+
+        List<Map<String, Object>> month = chzzk.fetchRecentClips("WITHIN_THIRTY_DAYS");
+        return (month == null) ? null : new RecentClips(RecentClips.MONTH, month);
+    }
+
+    /** 홈에 걸린 최근 클립에서 찾기. 외부 호출 없음 */
+    private Map<String, Object> findRecent(String clipId) {
+        Snapshot<RecentClips> snapshot = recentClipsCache.get();
+        if (snapshot == null || snapshot.value == null) {
+            return null;
+        }
+        for (Map<String, Object> clip : snapshot.value.clips) {
+            if (clipId.equals(clip.get("clipId"))) {
+                return clip;
+            }
+        }
+        return null;
     }
 
     /**
@@ -209,7 +272,12 @@ public class LiveFeedService implements DisposableBean {
             return new ClipLookup(null, false);
         }
 
-        return new ClipLookup(feed.get(clipId), !feed.canGrow());
+        Map<String, Object> clip = feed.get(clipId);
+        if (clip == null) {
+            // 두 캐시의 갱신 시각이 달라, 갓 만든 클립은 홈에 먼저 뜨고 전량 목록에는 아직 없을 수 있다
+            clip = findRecent(clipId);
+        }
+        return new ClipLookup(clip, !feed.canGrow());
     }
 
     /** 클립 전량. 최신순 · 검색 · 사이트맵용. 실패 시 null */
