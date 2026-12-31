@@ -27,6 +27,12 @@
     transition: transform 0.4s var(--ease);
 }
 
+/* 세로 클립 — 가운데만 확대되지 않게 통째로 두고, 남는 양옆은 남색 면으로 */
+.clip-thumbnail img.is-portrait {
+    object-fit: contain;
+    background: var(--navy);
+}
+
 /* 썸네일 대체 자리 — 19금은 치지직이 이미지 주소를 주지 않는다 */
 .thumb-fallback {
     position: absolute;

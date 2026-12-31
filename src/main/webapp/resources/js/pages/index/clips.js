@@ -126,6 +126,8 @@ function renderClips(clips, append) {
         const duration = formatDuration(clip.duration);
         const viewCount = YetiUtil.numberFormat(clip.viewCount || 0);
         const date = YetiUtil.formatMonthDay(clip.createdAt);
+        // 순위는 첫 묶음의 셋만. 전부 붙이면 목록이 순위표가 된다
+        const rank = (first && index < 3) ? index + 1 : 0;
 
         const clipHtml =
             '<a href="' + YetiUtil.attrUrl(clip.clipUrl) + '" target="_blank" rel="noopener"' +
@@ -139,7 +141,8 @@ function renderClips(clips, append) {
             '<div class="clip-play-icon"></div>' +
             '</div>' +
             '</div>' +
-            '<div class="clip-info">' +
+            '<div class="clip-info' + (rank ? ' has-rank' : '') + '">' +
+            (rank ? '<span class="clip-rank" role="img" aria-label="' + rank + '위">' + rank + '</span>' : '') +
             '<h3 class="clip-title">' + YetiUtil.escapeHtml(clip.clipTitle) + '</h3>' +
             '<div class="clip-meta">' +
             '<span class="clip-meta-item">조회 ' + viewCount + '</span>' +

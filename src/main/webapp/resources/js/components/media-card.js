@@ -39,6 +39,17 @@ document.addEventListener('error', function(e) {
     }
 }, true);
 
+/*
+  세로 클립은 잘라 채우지 않고 통째로 보인다(media-card.css 의 .is-portrait).
+  치지직이 방향을 알려 주지 않아 받은 그림의 비율로 가른다. load 도 버블링하지 않아 캡처로 듣는다
+*/
+document.addEventListener('load', function(e) {
+    const img = e.target;
+    if (img && img.tagName === 'IMG' && img.closest('.clip-thumbnail')) {
+        img.classList.toggle('is-portrait', img.naturalHeight > img.naturalWidth);
+    }
+}, true);
+
 /** 썸네일 대체 자리. 19금이면 이유 표시 */
 function thumbFallbackHtml(adult) {
     if (adult) {

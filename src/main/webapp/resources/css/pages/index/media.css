@@ -17,6 +17,34 @@
     letter-spacing: -0.03em;
 }
 
+/* 1~3위 — 제목 왼쪽에 숫자. 금색은 선으로만 쓰므로 1위의 밑줄에만 */
+.clip-info.has-rank {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 14px;
+    align-items: start;
+    align-content: start; /* 모바일에서 썸네일 높이만큼 늘어나도 제목과 조회수가 벌어지지 않게 */
+}
+.has-rank .clip-title,
+.has-rank .clip-meta { grid-column: 2; }
+.clip-rank {
+    grid-row: 1 / span 2;
+    margin-top: 9px;
+    font-family: var(--f-display);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--frost);
+}
+#clipsContainer .clip-card:first-child .clip-info { column-gap: 22px; }
+#clipsContainer .clip-card:first-child .clip-rank {
+    margin-top: 14px;
+    padding: 0 4px 6px;
+    font-size: clamp(3rem, 4.4vw, 4rem);
+    line-height: 1;
+    border-bottom: 2px solid var(--gold);
+}
+
 /* 다시보기 — 달마다 묶은 두 열 목록 */
 #videosContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0; }
 .video-group {
@@ -49,6 +77,9 @@
         border-top: 1px solid var(--ink-line);
     }
     #clipsContainer .clip-card:not(:first-child) .clip-title { margin-top: 0; }
+    .clip-info.has-rank { column-gap: 10px; }
+    .clip-rank { margin-top: -2px; font-size: 1.5rem; }
+    #clipsContainer .clip-card:first-child .clip-info { column-gap: 16px; }
 
     #videosContainer { grid-template-columns: minmax(0, 1fr); }
     .video-card { grid-template-columns: 42% minmax(0, 1fr); padding: 14px 0; }

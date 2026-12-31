@@ -85,7 +85,8 @@ main { padding-top: var(--head-total); }
     border-radius: var(--r);
     background: var(--frost-soft);
 }
-.clip-detail-img { width: 100%; height: 100%; object-fit: cover; }
+/* 자리가 16:9 라 가로 클립은 꽉 차고, 세로 클립만 양옆에 남색 면이 남는다 */
+.clip-detail-img { width: 100%; height: 100%; object-fit: contain; background: var(--navy); }
 .clip-detail-img[hidden],
 .clip-detail-media .thumb-fallback[hidden],
 .clip-detail-media .thumb-fallback-badge[hidden] { display: none; }
