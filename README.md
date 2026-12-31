@@ -1132,7 +1132,8 @@ password="비밀번호"
 > `mvn -Pprod` 로 빌드하면 `target/classes` 의 DB 설정이 **운영 값으로 덮여 남습니다.**
 > 그 뒤 IDE 로 로컬 실행하면 운영 비밀번호로 로컬 DB 에 붙으려다 `Access denied` 가 납니다.
 > `mvn clean package`(prod 아님)를 한 번 돌리면 되돌아옵니다.
-> `run-local.sh` 는 prod 없이 빌드하므로 스스로 복구됩니다.
+> `deploy.sh` 는 끝날 때 로컬 설정으로 되돌려 놓고, `run-local.sh` 는 prod 없이 빌드하므로
+> 스스로 복구됩니다. 손으로 `mvn -Pprod` 를 돌렸을 때만 신경 쓰면 됩니다.
 
 #### 5. 테스트
 

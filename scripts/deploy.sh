@@ -42,6 +42,22 @@ die() { printf '\n\033[31m✗ %s\033[0m\n' "$1" >&2; exit 1; }
     deploy.env 를 만들어 YETI_DEPLOY_SERVER=사용자@주소 를 적으세요.
     deploy.env.example 을 복사해 쓰면 됩니다:  cp deploy.env.example deploy.env"
 
+# -Pprod 는 target 에 운영 DB 설정을 남긴다. 그대로 두면 다음 IDE 실행이 운영 비밀번호로
+# 로컬 DB 에 붙으려다 Access denied 가 난다(2026-12-31). war 는 이미 묶인 뒤라 영향이 없다.
+# target/yeti-125 는 IDE 의 톰캣이 바로 읽는 폴더라 함께 되돌린다.
+LOCAL_CONF="src/main/resources/properties/database.properties"
+restore_local_conf() {
+  local dir
+  [ -f "$LOCAL_CONF" ] || return 0
+  for dir in target/classes target/yeti-125/WEB-INF/classes; do
+    [ -f "$dir/properties/database.properties" ] || continue
+    cp "$LOCAL_CONF" "$dir/properties/database.properties" \
+      || printf '   ! 로컬 DB 설정을 되돌리지 못했습니다: %s\n' "$dir" >&2
+  done
+}
+# 빌드 실패 · 취소 · 배포 실패 어디서 끝나도 되돌린다
+trap restore_local_conf EXIT
+
 # ─────────────────────────────────────────────────────────────
 # 테스트를 건너뛰면 깨진 코드가 그대로 올라간다.
 # 예전에는 늘 -DskipTests 라 손으로 칠 때만 확인됐다.
@@ -72,6 +88,9 @@ if [ "$WANT" != "$HAVE" ]; then
 fi
 printf '   war: %s (%s)\n' "$WAR" "$(du -h "$WAR" | cut -f1)"
 printf '   DB 설정: 운영용 확인됨\n'
+
+# 전송을 기다리는 동안 IDE 로 실행해도 되게 여기서 먼저 되돌린다
+restore_local_conf
 
 if [ "$BUILD_ONLY" = "1" ]; then
   say "빌드까지만 수행했습니다 (--build-only)"
