@@ -25,6 +25,8 @@ main { padding-top: var(--head-total); }
     --fc-event-border-color: transparent;
     --fc-list-event-hover-bg-color: var(--paper);
 }
+/* 달력이 그려지기 전 자리 — 늘 6주라 높이가 거의 같다. 없으면 아래 일정 패널이 밀린다 */
+#calendar:empty { min-height: 820px; }
 .fc { font-family: var(--f-kr); color: var(--bone); }
 
 .fc .fc-toolbar.fc-header-toolbar { margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
@@ -47,10 +49,13 @@ main { padding-top: var(--head-total); }
     border-radius: var(--r);
     box-shadow: none !important;
 }
-.fc .fc-button-primary:not(:disabled):hover {
-    color: var(--bone);
-    background: var(--frost-soft);
-    border-color: var(--ink-line-2);
+/* 터치에서는 누른 뒤에도 :hover 가 남는다 — 마우스가 있을 때만 */
+@media (hover: hover) {
+    .fc .fc-button-primary:not(:disabled):hover {
+        color: var(--bone);
+        background: var(--frost-soft);
+        border-color: var(--ink-line-2);
+    }
 }
 .fc .fc-button-primary:not(:disabled).fc-button-active,
 .fc .fc-button-primary:not(:disabled):active {
@@ -79,7 +84,7 @@ main { padding-top: var(--head-total); }
     font-weight: 500;
     font-variant-numeric: tabular-nums;
 }
-.fc .fc-day-today .fc-daygrid-day-number { font-weight: 700; }
+.fc .fc-day-today .fc-daygrid-day-number { font-weight: 600; }
 .fc .fc-day-other .fc-daygrid-day-top { opacity: 1; }
 .fc .fc-day-other .fc-daygrid-day-number { color: var(--bone-faint); }
 
@@ -90,7 +95,9 @@ main { padding-top: var(--head-total); }
     color: var(--bone);
     border-radius: 2px;
 }
-.fc .fc-daygrid-event:hover { background: var(--frost-soft); }
+@media (hover: hover) {
+    .fc .fc-daygrid-event:hover { background: var(--frost-soft); }
+}
 .fc .fc-event-title,
 .fc .fc-event-time { font-size: 0.8125rem; font-weight: 500; }
 /* 칸이 좁아 시각과 제목을 두 줄로 — 제목은 두 줄까지 */
@@ -118,7 +125,9 @@ main { padding-top: var(--head-total); }
 .fc .fc-list-day-cushion { background: var(--paper); }
 .fc .fc-list-day-text,
 .fc .fc-list-day-side-text { font-size: 0.9375rem; font-weight: 600; }
-.fc .fc-list-event:hover td { background: var(--frost-soft); }
+@media (hover: hover) {
+    .fc .fc-list-event:hover td { background: var(--frost-soft); }
+}
 .fc .fc-list-event-title,
 .fc .fc-list-event-time { font-size: 1rem; }
 .fc .fc-list-empty { color: var(--bone-dim); background: transparent; }
@@ -231,6 +240,7 @@ main { padding-top: var(--head-total); }
         border-radius: 3px;
     }
     .fc .fc-daygrid-day-events { min-height: 0; }
+    #calendar:empty { min-height: 676px; }
 
     .fc .fc-toolbar.fc-header-toolbar { align-items: center; }
     .fc .fc-toolbar-chunk:nth-child(2) { order: -1; width: 100%; }

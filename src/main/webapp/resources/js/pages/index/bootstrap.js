@@ -5,7 +5,13 @@ $(document).ready(function() {
     checkLiveStatus();
     loadClips();
     loadVideos();
-    setInterval(checkLiveStatus, 60000);
+    // 안 보는 탭에서는 묻지 않는다(배터리·데이터). 돌아오면 바로 한 번 확인
+    setInterval(function() {
+        if (!document.hidden) checkLiveStatus();
+    }, 60000);
+    document.addEventListener('visibilitychange', function() {
+        if (!document.hidden) checkLiveStatus();
+    });
 
     $('#loadMoreBtn').on('click', function() {
         loadMoreClips();

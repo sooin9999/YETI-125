@@ -14,6 +14,9 @@
 
 const CLIPS_PAGE_SIZE = 24;
 
+/** 썸네일이 놓이는 폭 — clips.css 의 2 · 3 · 4열과 짝 */
+const CLIPS_THUMB_SIZES = '(max-width: 720px) 46vw, (max-width: 1000px) 31vw, 330px';
+
 let archiveOffset = 0;
 let archiveHasMore = false;
 let archiveSort = 'popular';
@@ -95,6 +98,8 @@ function initControls() {
     // 폼 제출 가로채기 — 못 가로채도 페이지가 다시 뜰 뿐 결과는 같다
     $('#clipSearchForm').on('submit', function(e) {
         e.preventDefault();
+        // 휴대폰 키보드를 내린다 — 떠 있으면 결과를 가린다
+        $('#clipSearch').trigger('blur');
 
         const next = ($('#clipSearch').val() || '').trim().slice(0, 50);
         if (next === archiveQuery) return;
@@ -243,7 +248,7 @@ function renderArchive(clips, append) {
             ' data-clip-id="' + YetiUtil.escapeHtml(clip.clipId) + '"' +
             ' data-clip-title="' + YetiUtil.escapeHtml(clip.clipTitle) + '">' +
             '<div class="clip-thumbnail">' +
-            thumbnailOrFallback(clip.thumbnailUrl, clip.clipTitle, clip.adult) +
+            thumbnailOrFallback(clip.thumbnailUrl, clip.clipTitle, clip.adult, CLIPS_THUMB_SIZES) +
             '<span class="clip-duration">' + duration + '</span>' +
             '<div class="clip-play-overlay">' +
             '<div class="clip-play-icon"></div>' +

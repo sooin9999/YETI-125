@@ -99,7 +99,7 @@
         <form id="clipSearchForm" class="clips-search" role="search" action="/clips" method="get">
           <label class="sr-only" for="clipSearch">클립 제목 검색</label>
           <input type="search" id="clipSearch" name="q" class="clips-search-input"
-                 placeholder="제목으로 검색" autocomplete="off" maxlength="50">
+                 placeholder="제목으로 검색" autocomplete="off" enterkeyhint="search" maxlength="50">
           <button type="submit" class="clips-search-btn" >검색</button>
         </form>
 

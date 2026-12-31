@@ -194,7 +194,7 @@ function renderVideos(videos, append) {
             ' class="video-card"' +
             ' data-video-title="' + YetiUtil.escapeHtml(video.videoTitle) + '">' +
             '<div class="video-thumbnail">' +
-            thumbnailOrFallback(video.thumbnailUrl, video.videoTitle, video.adult) +
+            thumbnailOrFallback(video.thumbnailUrl, video.videoTitle, video.adult, '(max-width: 720px) 39vw, 232px') +
             '<span class="video-duration">' + duration + '</span>' +
             '<div class="video-play-overlay">' +
             '<div class="video-play-icon"></div>' +

@@ -112,6 +112,8 @@ function renderClips(clips, append) {
         $container.empty();
     }
 
+    const first = !append;
+
     $.each(clips, function(index, clip) {
         const duration = formatDuration(clip.duration);
         const viewCount = YetiUtil.numberFormat(clip.viewCount || 0);
@@ -123,7 +125,7 @@ function renderClips(clips, append) {
             ' data-clip-id="' + YetiUtil.escapeHtml(clip.clipId) + '"' +
             ' data-clip-title="' + YetiUtil.escapeHtml(clip.clipTitle) + '">' +
             '<div class="clip-thumbnail">' +
-            thumbnailOrFallback(clip.thumbnailUrl, clip.clipTitle, clip.adult) +
+            thumbnailOrFallback(clip.thumbnailUrl, clip.clipTitle, clip.adult, clipThumbSizes(first && index === 0)) +
             '<span class="clip-duration">' + duration + '</span>' +
             '<div class="clip-play-overlay">' +
             '<div class="clip-play-icon"></div>' +
@@ -140,6 +142,13 @@ function renderClips(clips, append) {
 
         $container.append(clipHtml);
     });
+}
+
+/** 썸네일이 놓이는 폭 — index/media.css 의 배치와 짝. 첫 장만 크다 */
+function clipThumbSizes(lead) {
+    return lead
+        ? '(max-width: 720px) 92vw, (max-width: 1440px) 60vw, 870px'
+        : '(max-width: 720px) 39vw, (max-width: 1440px) 30vw, 420px';
 }
 
 function formatDuration(seconds) {

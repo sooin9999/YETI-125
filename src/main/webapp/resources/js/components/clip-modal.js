@@ -37,12 +37,26 @@ function openClipModal(clipId, title) {
     $('#clipModalTitle').text(title || '클립');
     $('#clipModalPage').attr('href', '/clips/' + id);
     $('#clipModalOrigin').attr('href', 'https://chzzk.naver.com/clips/' + id);
-    $('#clipModalFrame').attr('src', 'https://chzzk.naver.com/embed/clip/' + id);
+    setClipFrame('https://chzzk.naver.com/embed/clip/' + id);
 
     YetiUtil.openModal('clipModal');
 }
 
-// src 를 비워 플레이어 정지
+// 플레이어 정지
 function clearClipFrame() {
-    $('#clipModalFrame').attr('src', '');
+    setClipFrame('');
+}
+
+/**
+ * iframe 을 새것으로 갈아 끼운다. 있던 것의 src 만 바꾸면 방문 기록이 한 칸씩 쌓여,
+ * 클립을 몇 개 본 뒤 뒤로 가기를 누르면 화면이 그대로인 채 헛돈다
+ */
+function setClipFrame(src) {
+    const old = document.getElementById('clipModalFrame');
+    if (!src && !old.getAttribute('src')) return;
+
+    const next = old.cloneNode(false);
+    if (src) next.setAttribute('src', src);
+    else next.removeAttribute('src');
+    old.replaceWith(next);
 }

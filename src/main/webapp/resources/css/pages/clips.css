@@ -46,7 +46,7 @@ main { padding-top: var(--head-total); }
     border-top: 3px solid transparent;
     border-bottom: 3px solid transparent;
 }
-.clips-sort-btn.is-active { font-weight: 700; color: var(--bone); border-bottom-color: var(--gold); }
+.clips-sort-btn.is-active { font-weight: 600; color: var(--bone); border-bottom-color: var(--gold); }
 @media (hover: hover) {
     .clips-sort-btn:hover,
     .clips-search-btn:hover { color: var(--frost); }

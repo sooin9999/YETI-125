@@ -130,7 +130,7 @@ window.YetiUtil = (function () {
 
         openModal: function (modalId) {
             $('#' + modalId).addClass('active');
-            $('body').css('overflow', 'hidden');
+            $('html').addClass('modal-open');
         },
 
         closeModal: function (modalId) {
@@ -139,7 +139,7 @@ window.YetiUtil = (function () {
             } else {
                 $('.modal').removeClass('active');
             }
-            $('body').css('overflow', '');
+            $('html').removeClass('modal-open');
         }
     };
 })();

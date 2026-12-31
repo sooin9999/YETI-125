@@ -41,7 +41,9 @@
     user-select: none;
     transition: color var(--t-fast);
 }
-.leave-modal-skip:hover { color: var(--bone); }
+@media (hover: hover) {
+    .leave-modal-skip:hover { color: var(--bone); }
+}
 .leave-modal-skip input {
     width: 17px;
     height: 17px;
@@ -79,9 +81,11 @@
     cursor: pointer;
     transition: color var(--t-fast), border-color var(--t-fast);
 }
-.aside-restore:hover {
-    color: var(--frost-deep);
-    border-color: var(--frost);
+@media (hover: hover) {
+    .aside-restore:hover {
+        color: var(--frost-deep);
+        border-color: var(--frost);
+    }
 }
 /* display 를 지정하면 [hidden] 기본 규칙을 이겨 숨김이 풀린다 — 다시 지정 */
 .aside-restore[hidden] { display: none; }

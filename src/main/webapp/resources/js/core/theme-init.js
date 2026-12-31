@@ -48,7 +48,15 @@
     }
 
     function apply(mode) {
-        root.setAttribute('data-theme', resolve(mode));
+        var theme = resolve(mode);
+        root.setAttribute('data-theme', theme);
+
+        // 주소 표시줄 색도 칠해진 테마를 따른다 — 태그의 media 는 OS 설정만 본다.
+        // 두 태그에 같은 색을 넣으면 어느 쪽이 뽑혀도 맞는다
+        var bars = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < bars.length; i++) {
+            bars[i].setAttribute('content', theme === 'dark' ? '#171c2e' : '#ffffff');
+        }
 
         // <head> 첫 호출에는 버튼이 없다 — DOMContentLoaded 에서 재호출
         var btn = document.getElementById('themeToggle');
