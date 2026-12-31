@@ -9,6 +9,8 @@
   <meta name="keywords" content="이리온, IRION, 이리온 팬사이트, 치지직 팬사이트, 버튜버 팬사이트, 스트리머 팬사이트, 치지직 버튜버, 버추얼 스트리머, 이리온 일정, 이리온 클립, 예티, YETI-125, 설녀 VTuber">
   <meta name="author" content="sooin9999">
   <link rel="canonical" href="https://yeti-125.com/">
+  <%-- 네이버 서치어드바이저 소유확인. 지우면 확인이 풀릴 수 있다 --%>
+  <meta name="naver-site-verification" content="30db093557ef7203e7910b304edfe631e2e68285">
 
   <%-- Open Graph (카카오톡 / 페이스북 등 공유 미리보기) --%>
   <meta property="og:type" content="website">
